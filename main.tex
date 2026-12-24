@@ -1,0 +1,2172 @@
+\documentclass[11pt,a4paper,titlepage]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[top=25mm,bottom=25mm,left=30mm,right=30mm]{geometry}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{blindtext}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{color}
+\usepackage{eurosym}
+\usepackage{siunitx}
+\usepackage{chngcntr}
+\usepackage[framed,numbered,autolinebreaks,useliterate]{mcode}
+\usepackage{titlesec}
+\usepackage{subfig}
+\usepackage[square,numbers]{natbib}
+\usepackage{url}
+\usepackage[nottoc]{tocbibind}
+\usepackage{wrapfig}
+\usepackage{fancyhdr}
+\usepackage{textgreek}
+\usepackage{fourier} 
+\usepackage{array}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+\setlength{\headheight}{14pt}
+\counterwithout{footnote}{chapter}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyfoot[C]{\thepage}
+\titleformat{\chapter}{\normalfont\huge\bfseries}{\thechapter.}{20pt}{\huge}\titlespacing{\chapter}{0pt}{0pt}{0pt}  
+\bibliographystyle{unsrtnat}
+\raggedbottom
+
+\usepackage{longtable}
+\usepackage[acronym,toc]{glossaries}
+
+% abbreviations:
+\newacronym{utc}{UTC}{Coordinated Universal Time}
+\newacronym{tle}{TLE}{Two-Line Element}
+\newacronym{leo}{LEO}{Low Earth Orbit}
+\newacronym{vleo}{VLEO}{Very Low Earth Orbit}
+\newacronym{ttc}{TT\&C}{Tracking, Telemetry, and Command}
+\newacronym{geo}{GEO}{Geostationary Orbit}
+\newacronym{gso}{GSO}{Geosynchronous Orbit}
+\newacronym{meo}{MEO}{Medium Earth Orbit}
+\newacronym{heo}{HEO}{High Earth Orbit}
+\newacronym{soc}{SOC}{Streets of coverage}
+\newacronym{sdp}{SDP}{Simplified Deep Space Perturbations}
+\newacronym{sgp}{SGP}{Simplified General Perturbations models}
+\newacronym{norad}{NORAD}{North American Aerospace Defense Command}
+\newacronym{nasa}{NASA}{National Aeronautics and Space Administration}
+\newacronym{eci}{ECI}{Earth Centered Inertial}
+\newacronym{isl}{ISL}{Inter-satellite Link}
+\newacronym{vhf}{VHF}{Very High Frequency}
+\newacronym{uhf}{UHF}{Ultra High Frequency}
+
+% nomenclature:
+\newglossaryentry{eccentricity}{
+  name = $e$ ,
+  description = Eccentricity,
+}
+\newglossaryentry{semimajoraxis}{
+  name = $a$ ,
+  description = Semi-major axis,
+}
+\newglossaryentry{inclination}{
+  name = $i$ ,
+  description = Inclination,
+}
+\newglossaryentry{loan}{
+  name = $\Omega$ ,
+  description = Longitude of the ascending node,
+}
+\newglossaryentry{argumentofperiapsis}{
+  name = $\omega$ ,
+  description = Argument of the periapsis,
+}
+\newglossaryentry{trueanomaly}{
+  name = $f$ ,
+  description = True anomaly,
+}
+\newglossaryentry{parameter}{
+  name = $p$ ,
+  description = Parameter or semi-parameter,
+}
+\newglossaryentry{periapsis}{
+  name = $q$ ,
+  description = Periapsis distance,
+}
+\newglossaryentry{meananomaly}{
+  name = $M$ ,
+  description = Mean anomaly,
+}
+\newglossaryentry{meanmotion}{
+  name = $n$ ,
+  description = Mean motion,
+}
+\newglossaryentry{period}{
+  name = $P$ ,
+  description = Orbital period,
+}
+\newglossaryentry{perifocal}{
+  name = $T$ ,
+  description = Time of perifocal passage,
+}
+\newglossaryentry{lambdastreet}{
+  name = $\lambda_{street}$ ,
+  description = Street coverage chordal range,
+}
+\newglossaryentry{lambdamax}{
+  name = $\lambda_{max}$ ,
+  description = Coverage radius,
+}
+\newglossaryentry{dmax}{
+  name = $D_{max}$ ,
+  description = Maximum distance between contiguous street orbits
+}
+\newglossaryentry{theta}{
+  name = \straighttheta ,
+  description = Half angle of satellite coverage cone
+}
+\newglossaryentry{earthradius}{
+  name = $a_e$ ,
+  description = Earth radius
+}
+\newglossaryentry{extradistance}{
+  name = $\Delta$ ,
+  description = Atmosphere effects distance
+}
+\newglossaryentry{simulationtime}{
+  name = $t$ ,
+  description = Simulation time
+}
+\newglossaryentry{mu}{
+  name = $\mu$ ,
+  description = Standard gravitational parameter
+}
+
+\usepackage{booktabs}
+\definecolor{rowhead}{HTML}{CBCEFB}
+
+\makeglossaries
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+\vspace*{-1.0in}
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[scale=0.04]{images/LogoUPC.png}
+\end{center}
+\end{figure}
+\vspace*{-0.1in}
+Universitat Politècnica de Catalunya\\
+\vspace*{0.1in}
+ESEIAAT\\
+\vspace*{2.7in}
+\begin{large}
+BACHELOR'S DEGREE THESIS IN AEROSPACE VEHICLES ENGINEERING\\
+\end{large}
+\vspace*{0.3in}
+\begin{Huge}
+\textbf{Study of the interlink between small satellites in a constellation}\\
+\end{Huge}
+\vspace*{0.4in}
+\begin{Large}
+REPORT\\
+\end{Large}
+\vspace*{3.3in}
+\rule{80mm}{0.1mm}\\
+\begin{large}
+Author: David Puig Puig\\
+Director: Miquel Sureda Anfrès\\
+Co-director: Jorge Mata Díaz\\
+\vspace*{0.1in}
+\end{large}
+\begin{small}
+10th May 2019\\
+Updated edition, 2026
+\end{small}
+\end{center}
+\end{titlepage}
+
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{small}
+\noindent \copyright{} 2019, 2026 David Puig Puig\\[0.1in]
+This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). To view a copy of this license, visit \url{https://creativecommons.org/licenses/by/4.0/}.\\[0.1in]
+The license does not cover the figures, tables and quotes credited to other sources, or the logo of the Universitat Politècnica de Catalunya. They belong to their owners and keep their own terms.
+\end{small}
+\clearpage
+\thispagestyle{empty}
+
+\vspace*{\fill} 
+\begin{quote} 
+\centering 
+  \raggedright{\itshape%
+   “Remember to look up at the stars and not down at your feet. Try to make sense of what you see and wonder about what makes the universe exist. Be curious. And however difficult life may seem, there is always something you can do and succeed at. It matters that you don't just give up.”\par\bigskip
+  }   
+  \raggedleft\MakeUppercase{― Stephen Hawking}\par%
+\end{quote}
+\vspace*{\fill}
+
+\pagenumbering{roman}
+\setcounter{page}{0}
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+I would like to express my very great appreciation to Miquel Sureda who, as a director, supervised my project in a fantastic way. Not only for the valuable advice and guidance but also for the encouragement and patience. My special thanks are extended to Jorge Mata. As a co-director he contributed to the guidance of this study.
+
+I also wish to acknowledge the help provided by a previous ESEIAAT student for the ``Study of the ground - to - Very Low Earth Orbit (VLEO) satellite communication link'', developed by Cànida Muñoz. 
+
+I am particularly grateful for the assistance given by the online community. Without them this project would have been impossible. Not only for the people who provide solutions but also for those who raise the questions.   
+
+Finally, I would like to express my infinite gratitude to my family and friends who, for some reason, always had great confidence in me.
+
+\tableofcontents
+
+\listoffigures
+
+\listoftables
+
+\printglossary[type=\acronymtype,title=List of Abbreviations]
+
+\printglossary[title=List of Symbols]
+
+\chapter{Introduction}
+\pagenumbering{arabic}
+
+\section{Aim}
+The aim of this study is to obtain a general solution for the rapid determination of visibility windows between a pair of satellites. That will lead to a greater objective, solving the exact same problem for all the satellites in a constellation. To achieve this, the necessary orbital parameters will be evaluated in the most generic way in order to deliver a wide end to end solution.
+
+\section{Scope} \label{scope}
+This study will face the following topics:
+\begin{itemize}
+  \item Brief study of the basics of orbital mechanics and constellation design.
+  \item Study of the analytic problem defining the visibility between two satellites.
+  \item Parametrization of all the variables involved in the visibility problem and algorithm design to determine visibility status over time.
+  \item Development of a Matlab code applying the steps described above.
+\end{itemize}
+
+As far as the deliverables are concerned, this study will give as outcome the following: 
+\begin{itemize}
+  \item \textbf{Report}: refers to the current document and includes all the information regarding the general development of this project. This document will be a guided journey for the understanding of this study. It will be composed of the standard common parts: introduction to the project, research of the state of the art, development of the solution, results and conclusions. 
+  \item \textbf{Annexes}: this document will contain all the Matlab code personally written throughout the study and the required extras necessary to understand the final solution.
+  \item \textbf{Budget}: will expose the economic investment necessary to bring this study to life, in terms of quality and time. Basically, it will quantify human resources, workplace and tools.
+  \item \textbf{Software User Guide}: the purpose of this document is to let any user know how to use the Matlab code properly.
+  \item \textbf{Files}: apart from the documents specified above, this study will deliver some extra files, such as all the Matlab code itself, including even other functions developed by other contributors.  
+\end{itemize}
+
+\section{Requirements} \label{requirements}
+The following statements will define the required framework to embrace the topics exposed in the scope, in section \ref{scope}:
+\begin{itemize}
+  \item The starting point for the determination of the orbits will be a \gls{tle}. From them, the orbit will be propagated using a perturbation model, if possible.   
+  \item \gls{utc} will be adopted as the standard to provide a practical solution for everyone. 
+  \item The solution will try to be as general as possible, ensuring it can be valid for all kinds of satellites and all kinds of orbits.
+  \item The minimum number of satellites given to the code will be two.
+  \item The Earth will be considered as a perfect sphere when evaluating the visibility in the algorithm. To take into account buildings, mountains and other objects or effects affecting the visibility, an extra distance to the Earth radius will be added. That way, the visibility will always be solved for the worst-case scenario.
+\end{itemize}
+
+\section{Justification}
+Since the first achievements of the space race, satellite constellations have been increasing in number, gaining importance due to the whole new set of opportunities that this game-changing perspective brought. They took on relevance with applications such as weather forecasting, navigation, astronomy, radio communications, internet communications, phone communications, Earth observation, scientific research and military. 
+
+This study can potentially give a valuable solution for the specific problem of satellite to satellite visibility in any constellation thanks to the general nature taken to approach this topic. This means it can provide solutions for a multi-layer constellation, where satellites at different orbital heights work together for a specific purpose.
+
+The results of this project may be particularly beneficial for the upcoming \gls{leo} and \gls{vleo} constellations. These solutions usually require a higher number of satellites and involve more difficulties in satellite to satellite visibility, as being closer to the Earth leads to shorter visibility windows due to the inherent geometry of this particular case.
+
+For instance, communication and Earth observation oriented constellations can take advantage of the shorter distances to Earth and, on the other hand, the lower operation costs related to the lower amount of energy for satellite placement and the capability to reduce satellite size in certain contexts. These projects are usually in need of low latency, quick data sharing or network traffic load balancing, among others. In such a globalized world, where many solutions rely on almost instant data transfers, the development of this study is well-justified. 
+
+Ambitious projects like \textit{Starlink} by \textit{SpaceX} (approved in September 2018), which intends to provide a new space-based Internet communication system, verify the point exposed above. This constellation is planned to be composed of 12,000 satellites. \cite{Grush}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.13]{images/Starlink.png}
+  \caption{Starlink orbital path scheme}
+  \cite{starlink2017}
+  \label{fig:starlink}
+\end{figure}
+
+To sum up, the knowledge of the visibility windows between satellites can grant a better performance to ensure fast communications and optimized uplinks and downlinks of information. This better space mission management related to the ability to precisely find out the data transfer windows available will positively impact the power management of every satellite. Basically, they can set power saving modes for the specific times in which the satellites are not supposed to be active.
+
+Moreover, there are other concepts such as fractionated space that should be analyzed (see figure \ref{fig:fractionated}). A fractionated spacecraft is a space system that distributes its functionalities, such as computation, communication, data storage, payload and even power generation, over several independent satellite modules that share those functionalities through a wireless link. \cite{JingChu2013} In this frame, \textit{Universitat Politècnica de Catalunya} (UPC) is developing a set of studies on optical links, in which this study is included. Lastly, a mention of the application of the same strategies described previously to other planets should be made. This study would give an interesting approach to this trend also. \cite{Kelly2018}
+
+\vspace*{0.1in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=1.4]{images/FractionatedSpace.jpg}
+  \caption{Fractionated space concept}
+  \cite{fractionated2013}
+  \label{fig:fractionated}
+\end{figure}
+
+\section{Planning}
+This section is a roadmap of the different phases that will be encountered during the development of this study. It will specify all the tasks and subtasks necessary in order to achieve the established scope. A Gantt chart will place these tasks in time. 
+
+To tackle the software development part, an Agile methodology process will be embraced. Agile rejects sequential phases and relies on simultaneous, incremental work. This will help reduce the risk of being stuck on the development of a specific feature. \cite{2017WhatMethodology}
+
+\vspace*{0.1in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{images/AgileLifecycle.png}
+  \caption{Agile lifecycle}
+  \cite{KanbanAgile}
+  \label{fig:agile}
+\end{figure}
+
+Taking advantage of the flexibility provided by the Agile methodology, it will even be possible to adapt the scope to the difficulties encountered during the development. The software development part, the Matlab code in this case, is identified as the riskiest part in this study. Due to that fact, it will be developed as soon as possible. That will provide valuable information on the exact level of difficulty and will allow the possibility to change the approach before it is too late.
+
+Agile methodology will be applied to the other extensive part of the study, the report. The specific information lacking at this stage of the project will be researched just in time. Part of the information needed to write the report will have been searched before because of the Agile development of the Matlab code. This will help iterate the report to accomplish a better final result.
+
+First, all the tasks accordingly coded for a quick and easy identification will be exposed in the following table.
+
+\begin{table}[H]
+\centering
+\caption{Interdependence relationship among tasks}
+\label{tab:tasks}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|c|l|c|}
+\hline
+\textbf{Task code} & \multicolumn{1}{c|}{\textbf{Task description}}                                   & \textbf{Preceding task} \\ \hline
+\rowcolor[HTML]{CBCEFB} 
+0                  & CONTEXTING                                                                       &                         \\ \hline
+0.1                & Brief initial information research                                               &                         \\ \hline
+0.2                & Study of the ground-to-Very Low Earth Orbit (VLEO) satellite communication link & 0.1                     \\ \hline
+\rowcolor[HTML]{CBCEFB} 
+1                  & SETTING AN APPROACH                                                              &                         \\ \hline
+1.1                & Satellite to satellite visibility deep research                                  & 0                       \\ \hline
+1.2                & Algorithm choice and deep understanding of it                                    & 1.1                     \\ \hline
+\rowcolor[HTML]{FFCCC9} 
+2                  & SOFTWARE DEVELOPMENT                                                             & 1                       \\ \hline
+2.1                & Gathering information needed to code                                             &                         \\ \hline
+2.2                & Setting up GitHub version control                                                   &                         \\ \hline
+2.3                & Creating code structure                                                          &                         \\ \hline
+2.4                & Implement Features                                                               &                         \\ \hline
+2.5                & Menus                                                                            &                         \\ \hline
+2.6                & Physical constants and simulation parameters                                       &                         \\ \hline
+2.7                & Main algorithm for two satellites at a given time                                &                         \\ \hline
+2.8                & Input for TLE                                                                    &                         \\ \hline
+2.9                & Logs                                                                             &                         \\ \hline
+2.10               & Main algorithm for two satellites during a time period                           &                         \\ \hline
+2.11               & Main algorithm for a constellation during a time period                          &                         \\ \hline
+2.12               & 3D visualization                                                                 &                         \\ \hline
+2.13               & MP4 animation output                                                             &                         \\ \hline
+2.14               & CSV insertion for data analytics                                                 &                         \\ \hline
+2.15               & Pathfinding algorithm                                                            &                         \\ \hline
+\rowcolor[HTML]{CBCEFB} 
+3                  & VALIDATION                                                                       & 2                       \\ \hline
+3.1                & Testing cases                                                                    &                         \\ \hline
+3.2                & Comparison with a professional software                                          &                         \\ \hline
+3.3                & Comparison to scientific paper results                                           &                         \\ \hline
+\rowcolor[HTML]{FFCCC9} 
+4                  & REPORT DEVELOPMENT                                                               & 3                       \\ \hline
+4.1                & Deep research on lacking information                                             &                         \\ \hline
+4.1.1              & Satellites, orbits and constellations                                            &                         \\ \hline
+4.1.2              & Communications architecture                                                      &                         \\ \hline
+4.4                & Writing of the report                                                            &                         \\ \hline
+\rowcolor[HTML]{CBCEFB} 
+5                  & DELIVERABLES                                                                     &                         \\ \hline
+5.1                & Project Charter                                                                  & 1.2                     \\ \hline
+5.2                & Follow-up 1                                                                      &                    \\ \hline
+5.3                & Follow-up 2                                                                      &                  \\ \hline
+5.4                & Follow-up 3                                                                      &                   \\ \hline
+\rowcolor[HTML]{CBCEFB} 
+6                  & CHECKING FINAL DELIVERY                                                          &                         \\ \hline
+6.1                & Report                                                                           & 4                       \\ \hline
+6.2                & Annexes                                                                          & 3                       \\ \hline
+6.3                & Budget                                                                           & 4                       \\ \hline
+6.4                & Files                                                                            & 3                       \\ \hline
+\rowcolor[HTML]{CBCEFB} 
+7                  & PRESENTATION                                                                     &                         \\ \hline
+7.1                & Presentation development                                                         & 6                       \\ \hline
+7.2                & Demo video                                                                       & 7.1                     \\ \hline
+7.3                & Final Presentation                                                               & 7.2                     \\ \hline
+\end{tabular}
+}
+\end{table}
+
+To conclude this introduction, the tasks described above are placed in the Gantt chart below. This first part of the report describes not only what will be developed, but also why. The next chapter will provide a clear context for the complete understanding of the final result. The approach of this project is going to be a reflection of everything defined in these first two chapters.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=90,origin=c,scale=0.39]{images/SecondGantt.png}
+  \caption{Gantt chart}
+  \label{fig:gantt}
+\end{figure}
+
+\chapter{State of the art}
+To understand the upcoming chapters of this study it is essential to explore the history of satellite constellations and, above all, the current state of the art. The subject, from a low-level perspective, is satellites. That is the reason why they will be reviewed first. The relationship between them represents the basic actor in the visibility problem. It is mandatory to understand, not only them, but also the orbits in which they move. Then, after studying orbital mechanics basics, constellations will set the high-level subject in this project. Eventually, a revision of the latest breakthroughs in the satellite to satellite visibility problem itself will close the chapter.  
+
+\section{Satellites}
+\subsection{Brief history of satellites}
+\begin{quote}
+  ``Man must rise above the Earth - to the top of the atmosphere and beyond - for only thus will he fully understand the world in which he lives.'' \hfill - Socrates
+\end{quote}
+Before anyone else, Socrates (Ancient Greece, 470 – 399 BC) predicted the mindset switch that the space industry would trigger. Many years after, with the collaboration of countless geniuses and dreamers - and some war advances too -, humanity invented the rocket. One able to defeat Earth's gravitational field. And this led, in 1957, to the first artificial satellite to orbit the Earth, the Sputnik 1. It was the Soviet Union, and they unleashed something. From then on, everyone set their sights on the sky and, as a consequence, 8,378 objects have been launched into space since then. Currently, in 2019, 4,994 are still in orbit. \cite{Pixalytics}
+
+In this study, a satellite always alludes to an artificial satellite. To give a definition, a satellite is a celestial body or a man-made object orbiting a primary body. Natural and artificial respectively. As said before, the focus is on the ones that mankind deliberately place into orbit. 
+
+\subsection{Satellites description}
+Satellites can be shaped with regard to their functionality, being suitable for the task that its application demands. This fact does not keep them from sharing some similarities in their construction and basic parts. The common parts found are: \cite{WilliamCook1996}  
+\begin{itemize}
+  \item \textbf{Housing}: it is the structure where all the other systems and subsystems are packed. Its design is clearly influenced by the system employed to stabilize the attitude of the satellite in its orbital slot. Three-axis stabilization or spin stabilization are the two principal approaches to stabilizing attitude control on spacecraft. The first one can be achieved by small thrusters or electrically powered reaction wheels; the second one, on the other hand, is based on rotating the whole spacecraft mass.
+  \item \textbf{Power system}: satellites need power to operate, to feed all their systems. The two most common power sources are high-performance batteries and solar cells. Solar cells have been improving a lot in efficiency but due to eclipses, batteries are usually included as a supplemental power source.
+  \item \textbf{Antenna system}: designed to provide \gls{ttc} functions to maintain the operation of the satellite in orbit, transmitting and receiving data from mission control. If its application demands it, it will also receive and transmit the telecommunications signals to provide services to its users.
+  \item \textbf{Command and Control system}: in charge of monitoring all the vital operating parameters of the satellite and telemetry circuits for relaying this information to the Earth station. It is also a system for receiving and interpreting commands sent to the satellite, and a command system for controlling the operation of the satellite.
+  \item \textbf{Station keeping}: the mission of this module is the maintenance of a satellite in its assigned orbital slot and in its proper orientation. The physical mechanism for station keeping is the controlled ejection of hydrazine gas from thruster nozzles which protrude from the satellite housing.
+  \item \textbf{Transponders}: it is an electronic component that shifts the frequency of an uplink signal and amplifies it for retransmission to the Earth in a downlink.
+  \item \textbf{Payload}: the last common part is the hardware in charge of accomplishing the functionality for which it was designed.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.65]{images/SatelliteAnatomy.png}
+  \caption{Satellite anatomy}
+  \cite{WilliamCook1996}
+  \label{fig:satellite_anatomy}
+\end{figure}
+
+\subsection{Classifications of satellites}
+
+The following classifications in size and application will give an overview of the satellite catalogue.
+
+By size:
+\begin{itemize}
+  \item \textbf{Femtosatellites}: less than 0.1 kg. 
+  \item \textbf{Picosatellites}: between 0.1 kg and 1 kg.
+  \item \textbf{Nanosatellites}: between 1 kg and 10 kg.
+  \item \textbf{Microsatellites}: between 10 kg and 100 kg.
+  \item \textbf{Minisatellites}: between 100 kg and 500 kg.
+  \item \textbf{Medium satellites}: between 500 kg and 1,000 kg.
+  \item \textbf{Large satellites}: more than 1,000 kg. The \textit{International Space Station} (ISS) is the largest, with a mass of 419,725 kg. \cite{Garcia2016}
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{images/SatelliteSize.jpg}
+  \caption{Satellite size comparison}
+  \cite{Canada2018}
+  \label{fig:satellite_size}
+\end{figure}
+
+\textit{CubeSats} deserve a special mention. They are a popular trend, opening new market opportunities to already established companies and start-ups. Their main advantages are low cost due to less weight and rapid prototyping due to narrow scope. They can be categorized as nanosatellites or microsatellites depending on how many unit modules compose them. Each unit is 10 cm x 10 cm x 11.35 cm and has a weight of 1.33 kg.
+
+\vspace*{0.1in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.39]{images/CubeSats.jpg}
+  \caption{\textit{CubeSats} at a glance}
+  \cite{Canada2018}
+  \label{fig:satellite_cubesats}
+\end{figure}
+
+This concept even challenges the standard on how to get to orbit. Using rockets from ground to orbit has been the norm for many years. However, alternatives such as carrying a rocket in a plane and launching in the air - ``Flying launchpad'' - have become a reality with \textit{Virgin Orbit}. \cite{2018VirginPlane}
+
+\vspace*{0.1in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.25]{images/VirginOrbit.jpg}
+  \caption{New space launch methods}
+  \cite{Virgin2018}
+  \label{fig:virgin_orbit}
+\end{figure}
+
+By application:
+\begin{itemize}
+  \item \textbf{Navigation}: provides accurate position, velocity and time to users. It needs to be a constellation to be operational 24 hours a day anywhere in the world.
+  \item \textbf{Communication}: telecommunications taking advantage of the large areas that a satellite or a constellation of satellites can handle. Telephony, television, radio, mobile, internet broadband are some of the specific applications in, perhaps, the most exploited use of satellites.  
+  \item \textbf{Weather}: analysis of the current state of the atmosphere.
+  \item \textbf{Earth Observation}: the ability to evaluate Earth changes throughout time is appropriate for agriculture, forestry, geology, risk management, cartography, environment and defense and security. \cite{Suparco2019}
+  \item \textbf{Military}
+  \item \textbf{Scientific research}
+\end{itemize}
+
+
+\section{Orbits}
+This study will focus on orbits around the Earth although we have satellites orbiting other planets such as Mercury, Venus, Mars, Jupiter, Saturn and even minor planets, asteroids and comets. \textit{Rosetta} orbiting 67P/Churyumov–Gerasimenko exemplifies it with one of the greatest achievements in space history, sending \textit{Philae} to perform the first successful landing on a comet. Ironically, it would be a mistake to consider this comet a sphere as required in section \ref{requirements} for the development of this study. Nonetheless, applications concerning that kind of celestial objects are not on the horizon.
+
+\subsection{Brief history of planetary motion}
+To provide a context, it is mandatory to introduce three modern scientists who made possible the understanding of orbital mechanics. Tycho Brahe (1546–1601) was a Danish astronomer who made exceptionally accurate astronomical and planetary observations. All his work was inherited by Johannes Kepler (1571-1630), also an astronomer, from Germany, who worked as his assistant. All this data helped Kepler define his three laws of planetary motion. They can be described as follows: \cite{kepler}
+\begin{enumerate}
+  \item The path of the planets about the sun is elliptical in shape, with the center of the sun being located at one focus. (The Law of Ellipses)
+  \item An imaginary line drawn from the center of the sun to the center of the planet will sweep out equal areas in equal intervals of time. (The Law of Equal Areas)
+  \item The ratio of the squares of the periods of any two planets is equal to the ratio of the cubes of their average distances from the sun. (The Law of Harmonies)
+\end{enumerate}
+
+The third one is probably the greatest scientist of all time, Isaac Newton (1642–1727). If Kepler’s laws define the motion of the planets, Newton’s laws define motion. Below are the three most famous laws in physics, the laws of motion: \cite{newton}
+\begin{enumerate}
+  \item Every object in a state of uniform motion tends to remain in that state of motion unless an external force is applied to it.
+  \item The relationship between an object's mass $m$, its acceleration $a$, and the applied force $F$ is $F = ma$. Acceleration and force are vectors, in this law the direction of the force vector is the same as the direction of the acceleration vector.
+  \item For every action there is an equal and opposite reaction.
+\end{enumerate}
+
+If any other physicist had to be mentioned, it would be Albert Einstein (1879-1955). He reformulated gravity in his general theory of relativity. However, in order to understand this thesis, notions of relativity are not required at all.
+
+\subsection{Characterization of an orbit} \label{orbital elements}
+As it can be expected, orbits have a set of parameters to be uniquely identified. It has to be kept in mind that, in the end, Keplerian orbits are an ideal mathematical approximation of an orbit at a given time. This set of parameters is called the orbital elements or Keplerian orbital elements. These are the six parameters:
+\begin{itemize}
+  \item \textbf{Eccentricity} (\gls{eccentricity}): it defines the shape of the orbit. Actually, it is a measure of how elongated the orbit is compared to a circular orbit. When equal to 0, it means a circular orbit; between 0 and 1, elliptical; 1, parabolic; and more than 1, hyperbolic.
+  \item \textbf{Semi-major axis} (\gls{semimajoraxis}): it has a relation with the size of the orbit. It is half of the long axis in an elliptical orbit and the radius in a circular orbit. Also defined as the sum of the periapsis (closest point of the orbit to the primary body) and apoapsis (furthest point of the orbit from the primary body) distances divided by two. 
+  \item \textbf{Inclination} (\gls{inclination}): vertical tilt of the ellipse with respect to the reference plane. With this parameter we can characterize equatorial orbits (0º or 180º), polar orbits (90º), direct or prograde (moves in the direction of Earth’s rotation) and indirect or retrograde (moves against the direction of Earth’s rotation). \cite{FAA}
+  \item \textbf{Longitude of the ascending node} (\gls{loan}): horizontal yaw around a perpendicular to the plane of reference. Angle measured from the reference frame's vernal point to the ascending node (where the orbit passes upward through the reference plane) 
+  \item \textbf{Argument of periapsis} (\gls{argumentofperiapsis}): defines the orientation of the ellipse in the orbital plane, as an angle measured from the ascending node to the periapsis.
+  \item \textbf{True anomaly} (\gls{trueanomaly}): defines the position of the orbiting body along the ellipse at a specific time.
+\end{itemize}
+For a better understanding of the six Keplerian elements see figure \ref{fig:orbital_elements}.
+
+\vspace*{0.1in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.4]{images/OrbitalElements.png}
+  \caption{Orbital elements}
+  \cite{Orbital2019}
+  \label{fig:orbital_elements}
+\end{figure}
+
+In addition, other important parameters are: 
+\begin{itemize}
+  \item \textbf{Parameter} or \textbf{semi-parameter} (\gls{parameter}): distance from the primary focus to the orbit, measured perpendicular to the major axis. Typically used to describe the size of a parabolic orbit because the value of the semi-major axis is infinite. \cite{Vallado2001}
+  \item \textbf{Periapsis distance} (\gls{periapsis}): distance from the primary body to the closest point of the orbit.
+  \item \textbf{Mean anomaly} (\gls{meananomaly}): the fraction of an elliptical orbit's period that has elapsed since the orbiting body passed periapsis.
+  \item \textbf{Mean motion} (\gls{meanmotion}): angular speed required for a body to complete one orbit, assuming constant speed in a circular orbit which completes in the same time as the variable speed, elliptical orbit.
+  \item \textbf{Period} (\gls{period}): time to complete an orbit - one revolution - around the primary body.
+  \item \textbf{Time of perifocal passage} (\gls{perifocal}): last time the satellite passed through the periapsis. Used as a reference for the time of interest.
+\end{itemize}
+
+\subsection{Classification of orbits}
+There are many kinds of orbits - some of them mentioned because they are related to previously discussed parameters - but table \ref{tab:orbit_types} shows the classification by orbit height. 
+
+This approach is interesting because the height greatly changes the geometry of the satellite to satellite visibility. \gls{vleo} will be considered as a subcategory in \gls{leo}. The others will be: \gls{meo}; \gls{gso} and \gls{geo}, that are orbits around Earth matching Earth's sidereal rotation period but in the case of \gls{geo}, the inclination is set to zero; and \gls{heo}. \gls{heo} should not be confused with highly elliptical orbits (they are sometimes also referred to as HEO) like Molniya, which gives complete coverage of high latitudes using a three-satellite constellation. 
+
+\begin{table}[H]
+\centering
+\caption{Types of orbit by height}
+\label{tab:orbit_types}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\rowcolor[HTML]{EFEFEF} 
+\textbf{Parameter}                                    & \textbf{LEO}  & \textbf{MEO}   & \textbf{GEO/GSO} & \textbf{HEO}           \\ \hline
+\cellcolor[HTML]{CBCEFB}\textbf{Satellite Height}     & 500-1,500 km  & 5000-12,000 km & 35,800           & \textgreater{}35,800   \\ \hline
+\cellcolor[HTML]{CBCEFB}\textbf{Orbital Period}       & 90-120 minutes & 2-8 hours      & 24 hours         & \textgreater{}24 hours \\ \hline
+\cellcolor[HTML]{CBCEFB}\textbf{Common Number of Satellites per Constellation} & 40-80         & 8-20           & 3                & -                      \\ \hline
+\cellcolor[HTML]{CBCEFB}\textbf{Satellite Life}       & Short         & Long           & Long             & Long                   \\ \hline
+\end{tabular}
+}
+\end{table}
+
+To end this section, figure \ref{fig:space_debris} shows an exaggerated picture of how many satellites are orbiting the Earth. Each point represents a satellite but not at scale. Collisions are extremely rare but it can already be noticed that LEO level is the most crowded one because of the shorter distance. This fact usually implies larger constellations and, at the same time, it is economically more accessible sometimes. 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.4]{images/SpaceDebris.png}
+  \caption{Space debris representation by Orbital Debris Program Office}
+  \cite{NASA2009}
+  \label{fig:space_debris}
+\end{figure}
+
+\section{Satellite constellations}
+As mentioned in the previous section, there are satellites orbiting other planets but not satellites working as a constellation in other planets. Despite this fact, the design principles of satellite constellations can be applied to other planets and stars. After all, one could wonder where the limit of gravity is when orbiting a primary body. The exception is found while considering a constellation around a black hole, because in that situation, satellite to satellite visibility is completely redefined due to light and electromagnetic waves bending around the black hole. In some way, visibility could be permanent. However, taking into account that the closest black hole is \textit{V616 Mon} at a distance of 3,000 light years, the application in this case is currently unreachable. \cite{blackhole}
+
+\subsection{Constellation design principles}
+In previous sections, it has been reviewed how satellites work and perform as individual pieces of hardware. Sometimes one satellite is enough to achieve the desired purpose. 
+
+Nonetheless, it is clear that many applications require a group of satellites working as a whole body to accomplish the goal. Satellite constellations are designed to cover these specific applications where more than one satellite is needed. Indeed, this project studies the visibility relationship between two or more satellites and, due to this fact, some research and basic understanding of how constellations are designed is valuable. 
+
+In 1960, the US Navy had in mind the purpose of providing assistance to their ballistic missiles. To achieve that they set one of the first constellations in history, \textit{Transit}. Since then, the developments in satellite constellations were propelled by its wide applicability. 
+
+There is no specific standard when it comes to constellation design. Some algorithms to meet specific requirements have been developed during the last decades. However, a method to quickly have a solution for every different need does not exist yet. The latest improvements and advances in artificial intelligence could potentially lead to a giant leap forward in this field. Tests with genetic algorithms corroborate this point of view. \cite{Mao2012}
+
+Normally, a constellation is designed to achieve the goal it pursues, minimizing the overall cost of the mission. One might think that this leads to a constellation with the minimum number of satellites but the truth is that a higher number of simpler satellites can sometimes lower the cost of the business. For instance, many \textit{CubeSats} can be deployed in the same launch, thus reducing the cost. Besides, as it has already been mentioned, their architecture allows companies to trim the budget.
+
+It is highly convenient to collect and define some parameters that define constellations. Of course, this will help us head to a standardized method. They are presented in table \ref{tab:constellations} down below.
+
+\begin{table}[H]
+\centering
+\caption{Parameters to be considered during Constellation Design}
+\label{tab:constellations}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|
+>{\columncolor[HTML]{CBCEFB}}c |
+>{\columncolor[HTML]{FFFFFF}}l |}
+\hline
+\textbf{Parameters}               & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Mission impacts}}                                                                                                                                                                                                                                                                                               \\ \hline
+\textbf{Number of satellites}     & Affects the coverage and the principal cost.                                                                                                                                                                                                                                                                                                                        \\ \hline
+\textbf{Number of orbital planes} & \begin{tabular}[c]{@{}l@{}}Varies based on coverage needs. \\ Highly advantageous to have minimum number of orbital planes \\ as transfer between the orbits increases the launch, and transfer costs.\end{tabular}                                                                                                                                                 \\ \hline
+\textbf{Minimum elevation angle}  & Must be consistent with all satellites. Determines the coverage of a single satellite.                                                                                                                                                                                                                                                                                \\ \hline
+\textbf{Altitude}                 & \begin{tabular}[c]{@{}l@{}}Increasing the altitude increases the coverage and launch and transfer cost. \\ Decreases the number of satellites. \\ For communication applications, increase/decrease in altitude can correspondingly change latency.\end{tabular}                                                                                                   \\ \hline
+\textbf{Inclination}              & Determines the latitude distribution of coverage and selected based on coverage needs.                                                                                                                                                                                                                                                                              \\ \hline
+\textbf{Plane spacing}            & Uniform plane spacing results in continuous ground coverage.                                                                                                                                                                                                                                                                                                        \\ \hline
+\textbf{Eccentricity}             & \begin{tabular}[c]{@{}l@{}}Circular orbits are popular, because then the satellite is at a constant altitude, \\ requiring a constant strength signal to communicate. \\ For some cases, elliptic orbits are chosen where we need satellites to stay over a particular region \\ for longer duration. Tundra and Molniya orbits are two such examples.\end{tabular} \\ \hline
+\end{tabular}
+}
+\cite{RajaP2015}
+\end{table}
+
+Another fact to take into account is collision avoidance. As shown in figure \ref{fig:space_debris}, satellites need to share space with each other. In fact, in 2009 the first ever collision occurred between two intact satellites in orbit. Iridium 33 and Cosmos 2251 collided over Siberia and that, unfortunately, reminded the space industry that, while improbable, satellites can cross paths in the vast space over Earth. Orbital planes are finite and that event showed that in the near future orbits can be too crowded.
+
+Constellations can be designed to meet special requirements but typically, constellations are designed towards some Earth-based user application. That means, each satellite can cover part of the Earth surface, for example, in communication satellites. This is called coverage and as one can guess, it increases with the increase in number of satellites or with the increase in altitude. Nonetheless, this also increases the overall satellite development and launch costs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.6]{images/SatCoverage.png}
+  \caption{Surface coverage for a satellite}
+  \cite{RajaP2015}
+  \label{fig:coverage}
+\end{figure}
+
+Two main constellation design methods, trying to maximize the coverage optimizing the number of satellites, can be analyzed. \gls{soc} and Walker-Delta patterns.
+
+Figure \ref{fig:coverage} above presents the ground trace projected by a satellite. ``The ground trace (shaded area) is circular with radius \gls{lambdamax} and is subtended by a cone with half angle \gls{theta}. The continuous coverage often called the street of coverage is represented by considering a chordal range of \gls{lambdastreet} on both sides of the ground trace (assumed circular), as shown in figure below. The adjacent orbits should be decided such that the bulges of one orbital plane fills the dips of the other orbital plane.'' (Raja P, 2015) \cite{RajaP2015} Then, the maximum distance \gls{dmax} between contiguous street orbits that ensures perfect coverage can be obtained through the following equation:
+
+$$D_{max} = \lambda_{street} + \lambda_{max}$$
+
+\vspace*{0.1in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.80]{images/SOC.png}
+  \caption{Streets of coverage pattern}
+  \cite{RajaP2015}
+  \label{fig:soc}
+\end{figure}
+
+``A frequently used design technique is the Walker-Delta pattern constellation for a global coverage of the Earth’s surface by a minimum number of satellites in circular orbits. The Walker constellation is denoted by a notation (i: t/p/f). Where \textit{i} means inclination; \textit{t}, total number of satellites; \textit{p}, number of equally spaced orbit planes; and \textit{f}, relative phase difference between satellites in adjacent planes.
+
+A Walker-Delta pattern contains of total of \textit{t} satellites in \textit{p} orbital planes with $s=\frac{t}{p}$ satellites in each orbital plane. All orbital planes are assumed to be in same inclination \textit{i} with reference to the equator. The phase difference between satellites in adjacent plane is defined as the angle in the direction of motion from the ascending node to the nearest satellite at a time when a satellite in the next most westerly plane is at its ascending node. This is illustrated in figure \ref{fig:walkerdelta} below. 
+
+In order for all of the orbit planes to have the same phase difference with each other, the phase difference between adjacent satellites must be a multiple \textit{f} of $\frac{360^\circ}{t}$, where \textit{f} can be an integer between 0 to \textit{p} – 1.'' (Raja P, 2015) \cite{RajaP2015} Galileo constellation is an example of a constellation designed by this method.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.65]{images/WalkerDelta.png}
+  \caption{Walker-Delta coverage pattern}
+  \cite{RajaP2015}
+  \label{fig:walkerdelta}
+\end{figure}
+
+Other mentions of interest would be Draim's method (elliptical orbits) or hybrid constellations, having such a difference between orbital planes that it is basically a multi-layer constellation, combining, for example, \gls{leo} and \gls{geo} satellites. 
+
+\subsection{LEO constellations}
+As introduced in section \ref{requirements}, this study could potentially benefit the design and management of \gls{leo} constellations because of the inherent geometry, which implies shorter visibility windows or even permanent non-visibility.
+
+Geostationary satellites can cover Earth easily due to the fact of being far from Earth. In \gls{leo}, many more satellites are required to grant continuous coverage over an area. The number of satellites, combined with lower distances to Earth, turns these types of constellations into a valuable option for many applications. The advantages are the following:
+\begin{itemize}
+  \item Lower power needed for data transmission and instrumentation.   
+  \item Better resolution for Earth observation applications.
+  \item Low latency thanks to lower distances between satellites and users.
+  \item Cost per satellite is lower as a lower distance usually implies smaller and lower-cost satellites compared to \gls{geo} satellites, for example. Launch to orbit cost is also lower due to lower orbital height. Nonetheless, many more satellites are needed so, as always, it is worth analyzing the specifications of the constellation. 
+\end{itemize}
+On the other hand, these are the main downsides:
+\begin{itemize}
+  \item High velocity relative to the surface implies short contact periods. This is why the analysis of ground to satellite and satellite to satellite visibility windows is key.
+  \item Atmospheric drag effects impact the lifespan of satellites in \gls{leo} orbits as they require regular maintenance to keep them on track.
+  \item Efficiency is not good since small satellites in \gls{leo} orbits spend most of their orbit over oceans and other unpopulated areas. This geographical inefficiency means that much more capacity must be placed into \gls{leo} orbit than what is actually needed to provide service. \cite{Guillemin2015}
+\end{itemize}
+
+One typical example for \gls{leo} constellations is \textit{Iridium}, a constellation of 66 communication satellites arranged in 6 \gls{leo} orbital planes. It was designed using a Walker-Star (near-polar) approach.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.55]{images/Iridium.png}
+  \caption{\textit{Iridium} constellation coverage}
+  \cite{WoodIridiumSaVi}
+  \label{fig:iridium}
+\end{figure}
+
+\section{Visibility problem} \label{visibilityproblem}
+This final section of the state of the art presents the different particularities arising from the conceptual problem of the determination of the visibility in relation to satellites. Basically, the interest is in two clear cases regarding the visibility: ground station to satellite analysis and satellite to satellite analysis. Visibility is in both cases defined as the possibility to trace a straight line between the two subjects of study, whether it is between two satellites or a ground station and a satellite. 
+
+Note that this problem is always solved in pairs. It is not dependent on whether it is a ground to satellite or a satellite to satellite analysis and it doesn't matter if the analysis takes into account more satellites or more ground stations. It will always be needed to solve the two-subject problem to give an answer to the problem involving more subjects of study.
+
+It has to be kept in mind that solving the problem over time involves a satellite tracking module. The main goal of the study is to provide an answer to the visibility problem at a given time. Thus, getting the parameters for the next calculation in time - where the two subjects of study will have moved and changed in some of its parameters - will be the only missing piece to obtain the truly powerful result, calculating visibility windows in a time period. In order to track satellites, and as a result, solve the next time step, two feasible options are on the table:
+\begin{itemize}
+  \item \textbf{Stationary orbit}: \gls{tle} data will define the orbit. In any case, at any time, the orbit will remain the same as defined by the orbital elements extracted from the TLE. The satellite will cover this orbit as its period and mean motion describe.    
+  \item \textbf{Orbit propagation}: the parameters needed to solve the visibility problem will emanate from the \gls{tle} but a perturbation model will give accurate parameters over time. Perturbation models take into account physical phenomena such as Earth's oblateness and atmospheric drag.  
+\end{itemize}
+
+\subsection{Orbit perturbations}
+
+Perturbations can come from Earth’s oblateness, atmospheric drag, third-body effects, solar wind or radiation pressure and electromagnetic drag (see table \ref{tab:perturbations} to have some notions of their consequences). 
+
+Earth's oblateness alludes to the fact of the Earth not being a perfect sphere. Earth is squashed, the north pole is more pointed than the flatter south polar region and the Equator is an ellipse if observed from above. Mass is not distributed evenly, thus affecting the Earth's gravitational field. This effect is also usually called the J2 effect, which is the predominating coefficient coming from the spherical harmonic functions bonded to the sphere deviations. It gains importance in \gls{leo} and \gls{meo} orbits. \cite{EdwardChattersIV2008}
+
+\vspace*{0.1in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.19]{images/EarthOblateness.png}
+  \caption{Earth oblate spheroid with distances from the geocenter represented in color}
+  \cite{spheroid2017}
+  \label{fig:oblateness}
+\end{figure}
+
+The Earth's atmosphere trails off into space, being less dense but still containing particles and that implies having atmospheric drag, again, very important in \gls{leo} orbits. It can lead to orbital decay, the phenomenon of pushing satellites into a lower orbit and, eventually, hitting the primary body surface. Lower orbits mean more drag and more drag means being pushed to a lower orbit. So, as it can be noticed, it is something to be mindful of to ensure that the mission for a satellite or constellation lasts as long as it was initially planned.
+
+Third-body effects are a consequence of the physical impossibility of having an ideal binary system in the universe. The Sun, the Moon and even Jupiter affect satellites' orbits, particularly high orbits. This study considers a binary system - satellite and primary body - for the approach, equations and algorithm.
+
+Radiation pressure is caused by the Sun. The photons it constantly emits speed up and slow down satellites, becoming one of the other types of orbital perturbations.
+
+Electromagnetic drag appears because the magnetic field created by the electronic components interacts with Earth's magnetic field, causing mainly torque on satellites. The effect on the orbit is not noticeable.
+
+To predict more accurately the position and velocity of a satellite, mathematical models were created. These models take into account the effects that deviate the satellite from its ideal orbit, set by a TLE in this study. 
+Models are divided by the ones dedicated to deep space and the general ones, \gls{sdp} and \gls{sgp}, respectively. Below is a description of the propagators that have been created and updated since the sixties: \cite{ISAE} 
+\begin{itemize}
+  \item \textbf{SGP} was the first orbit propagator. Developed by Hilton and Kuhlman in 1966 thanks to Kozai's research from 1959. Suitable for satellites orbiting near the Earth as it considers satellites with an orbital period lower than 225 minutes. This model assumes low eccentricity and constant perigee altitude.
+  \item \textbf{SGP4} was later developed by Ken Cranford in 1970. It is an improvement of the previous propagator in order to track the growing number of satellites in orbit. It is also mainly used for near Earth satellites.
+  \item \textbf{SDP4}, developed by Hujsak in 1979, is the SGP4 propagator adapted for deep space objects. This considers satellites with an orbital period greater than 225 minutes. For periods above this value, the satellite's orbit is perturbed by the moon and the sun but also by some resonance effects in periods of 12 and 24 hours.
+  \item \textbf{SGP8}, also used for near Earth satellites, is almost like the SGP4 propagator but the calculation methods are different. However, it follows the same models for the atmospheric and gravitational effects.
+  \item \textbf{SDP8} is the SGP8 propagator adapted to deep space effects. In addition, SGP8 and SDP8 are better at managing orbital decay.
+  \item \textbf{HPOP} propagator, which stands for High Precision Orbit Propagator, is the most accurate of all the above-mentioned models. It gives an error that has an order of only 12 meters per orbit. This propagator takes into account perturbations such as gravitational effects of the moon and the sun, atmospheric drag and solar radiation pressure.
+The \gls{norad} element sets are provided using SGP4 or SDP4. They make precise observations and through some mean values \gls{tle} sets are finally obtained. Therefore, it is more consistent to implement. \cite{SGP}
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Comparison between perturbation effects}
+\label{tab:perturbations}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|
+>{\columncolor[HTML]{CBCEFB}}c |c|c|c|}
+\hline
+\cellcolor[HTML]{EFEFEF}                                        & \cellcolor[HTML]{EFEFEF}\textbf{Acceleration}           & \multicolumn{2}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Orbital effect}}                     \\ \cline{2-4} 
+\multirow{-2}{*}{\cellcolor[HTML]{EFEFEF}\textbf{Perturbation}} & \cellcolor[HTML]{EFEFEF}\textbf{$m/s^2$} & \cellcolor[HTML]{EFEFEF}\textbf{in 3 hours} & \cellcolor[HTML]{EFEFEF}\textbf{in 3 days} \\ \hline
+\textbf{Central force (as a reference)}                          & 0.56                                                    &                                             &                                            \\ \hline
+\textbf{J2}                                                     & 5.1e-05                                                 & 2 km                                        & 14 km                                      \\ \hline
+\textbf{Rest of harmonics}                                      & 3.1e-07                                                 & 50-80 m                                    & 100-1,500 m                                \\ \hline
+\textbf{Solar + moon gravity}                                   & 5.1e-6                                                  & 5-150 m                                    & 1,000-3,000 m                              \\ \hline
+\textbf{Tidal effects}                                          & 1.1e-9                                                  & -                                           & 0.5-1 m                                    \\ \hline
+\textbf{Solar radiation pressure}                               & 1.1e-7                                                  & 5-10 m                                     & 100-800 m                                  \\ \hline
+\end{tabular}
+}
+\cite{Navipedia}
+\end{table}
+
+\subsection{Selected approach} \label{approach}
+
+The ground to satellite visibility problem is widely developed in the scientific literature. That is why professionals and enthusiasts have created different computer codes, in different programming languages, with different approaches, to tackle that problem. 
+
+On the other hand, satellite to satellite visibility is not that well-developed. The lack of scientific papers leads to a lack of codes. With \textit{FreeFlyer} software a satellite to satellite visibility analysis can be executed.
+
+As will be discussed in the next chapter, a geometric approach is the way to solve this problem. One first thought was to take it as a 3D geometry problem where Earth would be a sphere and a line from satellite to satellite - at a given moment - would be drawn. Then, solving the intersection problem the visibility is supposed to be determined; intersection means non-visibility and no intersection means direct line of sight. This alternative is not the path followed in the thesis. The final approach is similar, but, as it is explained in the next chapter, science literature embraces an approach of tracing a line between satellites and a perpendicular to this one passing through the center of the Earth, or whatever primary body of study.
+\vspace*{-0.15in}
+\begin{figure}[H]
+    \centering
+    \subfloat[Intersection approach]{{\includegraphics[width=7.5cm]{images/ApproachBad.png} }}
+    \qquad
+    \subfloat[Perpendicular line approach]{{\includegraphics[width=6.5cm]{images/ApproachGood.png} }}
+    \caption{Considered approaches}
+    \cite{Sharaf2012}
+    \label{fig:approaches}
+\end{figure}
+
+Synthesizing the previous considerations, the basic rules defining the approach of the satellite to satellite visibility problem for the present study can be stated: 
+\begin{enumerate}
+  \item \textbf{Direct line of sight} will be defined as the possibility to trace a straight line from satellite to satellite. The impossibility will define \textbf{non-visibility}.
+  \item It will always be resolved for \textbf{pairs of satellites}.
+  \item The input information to feed the algorithm will be a \textbf{set of \gls{tle}}.
+  \item To analyze visibility windows between satellites, \textbf{tracking satellite orbits} is a must, whether they are propagated or not. 
+  \item \textbf{Earth rotation} cannot affect the geometry.
+\end{enumerate}
+
+\chapter{Interlink architecture}
+This chapter contains the problem-solving process for the geometry involved in the visibility between satellites. After that, the algorithm is applied in a Matlab code in order to have a useful, revealing and quick tool to analyze visibility windows in a constellation of satellites. 
+
+\section{Analytic approach}  \label{analyticapproach}
+\subsection{Geometry analysis}
+This section is based on the work presented by M.A. Sharaf, M.E. Awad, I.A. Hassan, R. Ghoneim and W.N. Ahmed in the article ``Visual contact for two satellites orbits under J2-gravity'' in 2012. \cite{Sharaf2012} 
+
+As defined in the rules presented in section \ref{approach}, the three-dimensional satellite to satellite visibility problem can be solved as a two-dimensional problem involving the plane defined by the two satellites, considered as points, and the Earth's center.
+
+This configuration leads to an easily understood way to find a parameter that tells if there is visibility between two satellites or not. Basically, the idea consists of tracing a line between satellites and the perpendicular to this line that passes through the center of the Earth. Now, if this last mentioned line is greater than the Earth's radius plus the extra distance set as a tolerance, there is visibility between satellites. If the contrary happens, there is no visibility. Through vector analysis this problem can be solved.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{images/SatToSat.png}
+  \caption{Direct line of sight between two satellites}
+  \cite{Khattab2012}
+  \label{fig:sattosat}
+\end{figure}
+
+Remember that Earth is considered a perfect sphere - means Earth radius (\gls{earthradius}) is constant - and an extra distance (\gls{extradistance}) takes into account not only buildings and mountains but also atmosphere effects. Indeed, setting an extra distance that takes into account atmosphere effects exceeds any building and any mountain. The magnitude of this vector reflects this idea:
+
+\begin{equation}
+    S = a_e + \Delta
+\end{equation}
+
+In fact, the reasoning can be simplified by considering a rise-set configuration. Let's define rise or set between satellites as the very first or last moment visual contact between two given satellites happens. Starting the analysis in this configuration will lead to an equation that sets an equilibrium between visibility and non-visibility. Then, depending on the real configuration, the sign of the result will tell visibility from non-visibility.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.65]{images/ApproachGood.png}
+  \caption{Relative rise-set geometry}
+  \cite{Sharaf2012}
+  \label{fig:riseset}
+\end{figure}
+
+Observing the configuration set in figure \ref{fig:riseset} it is possible to define some fundamental vectors, the ones that define satellites' position:
+
+\begin{equation} \label{eq:2}
+    \vec{r}_1 = \vec{S} - \vec{X}_1
+\end{equation}
+
+\begin{equation} \label{eq:3}
+    \vec{r}_2 = \vec{S} + \vec{X}_2
+\end{equation}
+
+For i: 1,2 referring to each satellite, $\vec{r}_i$ is the position in space and, as it can be seen, these positions are related to $\vec{S}$ and the vectors from $\vec{S}$ to each satellite, $\vec{X}_i$.
+
+In addition, $\vec{S}$ will always be perpendicular to the line or vector $\vec{C}$ traced between both satellites.
+
+\begin{equation}
+    \vec{S}\cdot\vec{X}_1 = \vec{S}\cdot\vec{X}_2 = 0
+\end{equation}
+
+Still on the subject, vector $\vec{C}$ can be defined as follows:
+\begin{equation}
+    \vec{C} = \vec{r}_2-\vec{r}_1
+\end{equation}
+
+\begin{equation} \label{eq:6}
+    C = X_1+X_2
+\end{equation}
+
+\begin{equation}
+    C = \sqrt{(\vec{r}_2-\vec{r}_1)\cdot(\vec{r}_2-\vec{r}_1)}
+\end{equation}
+
+Using the law of cosines it can be expressed in a more convenient way:
+
+\begin{equation}  \label{eq:8}
+    C = \sqrt{r^2_1+r^2_2-2(\vec{r}_1\cdot\vec{r}_2)}
+\end{equation}
+
+Using \ref{eq:2} and \ref{eq:3} or applying the Pythagorean theorem to the right-angled triangles:
+
+\begin{equation} \label{eq:9}
+    X_1 = \sqrt{r_1^2-S^2}
+\end{equation}
+
+\begin{equation} \label{eq:10}
+    X_2 = \sqrt{r_2^2-S^2}
+\end{equation}
+
+With equations \ref{eq:9} and \ref{eq:10} into \ref{eq:6}:
+\begin{equation} \label{eq:11}
+    C = \sqrt{r_1^2-S^2}+\sqrt{r_2^2-S^2}
+\end{equation}
+
+As we already know the magnitude of vector $\vec{C}$ it is possible to make the substitution from \ref{eq:8} to \ref{eq:11}:
+\begin{equation}
+    \sqrt{r^2_1+r^2_2-2(\vec{r}_1\cdot\vec{r}_2)} = \sqrt{r_1^2-S^2}+\sqrt{r_2^2-S^2}
+\end{equation}
+ 
+Then, squaring twice and reordering:
+\begin{equation} \label{eq:13}
+    (\vec{r}_1\cdot\vec{r}_2)^2-r^2_2r^2_1+(r^2_2+r^2_1)S^2-2S^2(\vec{r}_1\cdot\vec{r}_2) = 0
+\end{equation}
+
+Note that the previous equation forces the rise-set configuration because this was the defined approach. \textit{S} is known and the input are $r_i$, but it is not mandatory to fulfill a rise-set configuration. Introducing a parameter \textit{R} allows us to tell if there is visibility or not. 
+
+Finally, the visibility equation:
+
+\begin{equation} \label{eq:14}
+    R = (\vec{r}_1\cdot\vec{r}_2)^2-r^2_2r^2_1+(r^2_2+r^2_1)S^2-2S^2(\vec{r}_1\cdot\vec{r}_2)
+\end{equation}
+
+$R$ compares $S$ with the distance from the Earth's center to the infinite line that passes through both satellites. This is enough when the closest point of the line lies between them. Its position along $\vec{C}$ is given by the parameter $k$, which is 0 at the first satellite and 1 at the second one:
+
+\begin{equation} \label{eq:k}
+    k = -\frac{\vec{r}_1\cdot\vec{C}}{\vec{C}\cdot\vec{C}} = \frac{r^2_1-\vec{r}_1\cdot\vec{r}_2}{r^2_1+r^2_2-2(\vec{r}_1\cdot\vec{r}_2)}
+\end{equation}
+
+When $k$ is outside the interval from 0 to 1, both satellites are on the same side of the closest point. The Earth is then not between them and there is direct line of sight. This is common between satellites at very different heights. The visibility is therefore defined in the cases presented hereunder:
+\begin{itemize}
+    \item $k \leq 0$ or $k \geq 1$: Direct line of sight
+    \item $0 < k < 1$ and $R < 0$: Direct line of sight
+    \item $0 < k < 1$ and $R = 0$: Relative rise or set between satellites
+    \item $0 < k < 1$ and $R > 0$: Non-visibility
+\end{itemize}
+
+Both conditions can be expressed with a single value that also has a physical meaning: the margin ($R_v$) between the segment that joins both satellites and the sphere of radius $S$. The closest point of the segment to the Earth's center is found by limiting $k$ to the interval from 0 to 1:
+
+\begin{equation} \label{eq:kc}
+    k_c = \min(1, \max(0, k))
+\end{equation}
+
+\begin{equation} \label{eq:rv}
+    R_v = |\vec{r}_1+k_c\vec{C}|-S
+\end{equation}
+
+When the closest point lies between the satellites, solving for $S$ in equation \ref{eq:13} gives the same distance:
+
+\begin{equation}
+    |\vec{r}_1+k\vec{C}| = \sqrt{\frac{r^2_1r^2_2-(\vec{r}_1\cdot\vec{r}_2)^2}{r^2_1+r^2_2-2(\vec{r}_1\cdot\vec{r}_2)}}
+\end{equation}
+
+The margin is positive for direct line of sight and negative for non-visibility. An extreme situation shows it. In figure \ref{fig:non-visibility} the satellites are on opposite sides of the Earth and visibility is not possible. The segment passes through the Earth's center, so the margin takes its lowest possible value.
+
+\begin{equation*}
+   \vec{r}_1\cdot\vec{r}_2 = r_{1}r_{2}\cos(\pi) = -r_{1}r_{2}
+\end{equation*}
+\begin{equation*}
+    R_v = -S
+\end{equation*}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{images/Non-visibility.png}
+  \caption{Non-visibility geometry}
+  \cite{Khattab2012}
+  \label{fig:non-visibility}
+\end{figure}
+
+$R_v$ defines the visibility as presented below:
+\begin{itemize}
+    \item $R_v > 0$ Direct line of sight
+    \item $R_v = 0$ Relative rise or set between satellites
+    \item $R_v < 0$ Non-visibility
+\end{itemize}
+
+\subsection{Function parameter reduction}
+The distance between Earth's center and a satellite can be expressed in terms of eccentricity (\gls{eccentricity}), semi-parameter (\gls{parameter}) and true anomaly (\gls{trueanomaly}).
+
+\begin{equation} \label{eq:rmodule}
+   r_i  = \frac{p_i}{1+e_{i}cos(f_i)}
+\end{equation}
+
+What needs to be done is a transformation for both satellites to a reference in which $\vec{r_i}$ can be consistent. Value $r_i$ obtained in terms of orbital parameters in the previous result can be projected to the perigee line and its perpendicular (node line if it has inclination). Using $f_i$ it is possible to do that: 
+
+\begin{equation}
+   \xi_i  = r_{i}cos(f_i)
+\end{equation}
+\begin{equation}
+   \eta_i  = r_{i}sin(f_i)
+\end{equation}
+
+The standard orientation vectors \textit{P} and \textit{Q}, where \textit{P} is a unit vector from the dynamical center which points at the perigee of the orbit and \textit{Q} is advanced to \textit{P} by a right angle in the plane and direction of motion. As introduced in section \ref{orbital elements}; \gls{argumentofperiapsis} is the argument of the perigee, \gls{loan} is the longitude of the ascending node and I is the inclination. These parameters will be the Euler angles and the transformation will bring the position from the orbital plane to the inertial frame established in the equatorial plane of the central body.
+
+\begin{equation} \label{eq:euler}
+   P_{x_{i}}  = cos(\omega_i)cos(\Omega_i)-sin(\omega_i)sin(\Omega_i)cos(I_i)
+\end{equation}
+\begin{equation}
+   P_{y_{i}}  = cos(\omega_i)sin(\Omega_i)+sin(\omega_i)cos(\Omega_i)cos(I_i)
+\end{equation}
+\begin{equation}
+   P_{z_{i}}  = sin(\omega_i)sin(I_i)
+\end{equation}
+\begin{equation}
+   Q_{x_{i}}  = -sin(\omega_i)cos(\Omega_i)-cos(\omega_i)sin(\Omega_i)cos(I_i)
+\end{equation}
+\begin{equation}
+   Q_{y_{i}}  = -sin(\omega_i)sin(\Omega_i)+cos(\omega_i)cos(\Omega_i)cos(I_i)
+\end{equation}
+\begin{equation}
+   Q_{z_{i}}  = cos(\omega_i)sin(I_i)
+\end{equation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.50]{images/EulerAngles2.png}
+  \caption{Euler angle transformation}
+  \cite{Ousaloo2014}
+  \label{fig:euler}
+\end{figure}
+
+Then the position vector for each satellite can be expressed as:
+
+\begin{equation} \label{eq:position}
+   \vec{r}_i  = \xi_{i}\vec{P}_i + \eta_{i}\vec{Q}_i 
+\end{equation}
+
+The only thing necessary is the scalar product between the two satellite position vectors. It follows as:
+
+\begin{equation}
+   \vec{r}_1\cdot\vec{r}_2  = (\xi_{1}\vec{P}_1 + \eta_{1}\vec{Q}_1 )\cdot(\xi_{2}\vec{P}_2 + \eta_{2}\vec{Q}_2 )
+\end{equation}
+
+Now it can be further developed: 
+
+\begin{equation}
+  \vec{r}_1\cdot\vec{r}_2  = (\vec{P}_1\cdot\vec{P}_2)\xi_{1}\xi_{2}+(\vec{P}_1\cdot\vec{Q}_2)\xi_{1} \eta_{2}+(\vec{Q}_1\cdot\vec{P}_2)\eta_{1}\xi_{2}+(\vec{Q}_1\cdot\vec{Q}_2)\eta_{1}\eta_{2}
+\end{equation}
+
+With $A_1=\vec{P}_1\cdot\vec{P}_2$; $A_2=\vec{Q}_1\cdot\vec{P}_2$; $A_3=\vec{P}_1\cdot\vec{Q}_2$; $A_4=\vec{Q}_1\cdot\vec{Q}_2$
+
+\begin{equation}
+\begin{split}
+  \vec{r}_1\cdot\vec{r}_2  = A_{1}r_{1}r_{2}cos(f_1)cos(f_2)+A_{3}r_{1}r_{2}cos(f_1)sin(f_2)+\\
+  +A_{2}r_{1}r_{2}sin(f_1)cos(f_2)+A_{4}r_{1}r_{2}sin(f_1)sin(f_2)
+  \end{split}
+\end{equation}
+
+Substituting $r_i$ from equation \ref{eq:rmodule}:
+
+\begin{equation}
+\begin{split}
+      \vec{r}_1\cdot\vec{r}_2  = \frac{p_{1}p_{2}}{[1+e_{1}cos(f_1)][1+e_{2}cos(f_2)]}\big[A_{1}cos(f_1)cos(f_2)+A_{3}cos(f_1)sin(f_2)\\
+      +A_{2}sin(f_1)cos(f_2)+A_{4}sin(f_1)sin(f_2)\big]
+\end{split}
+\end{equation}
+
+Defining some parameters it is possible to follow and get to the reduced parameter solution.
+
+$sin(\gamma)=\frac{A_2}{\sqrt{A^{2}_{1}+A^{2}_{2}}}$; $cos(\gamma)=\frac{A_1}{\sqrt{A^{2}_{1}+A^{2}_{2}}}$; $sin(\psi)=\frac{A_4}{\sqrt{A^{2}_{3}+A^{2}_{4}}}$; $cos(\psi)=\frac{A_3}{\sqrt{A^{2}_{3}+A^{2}_{4}}}$
+
+$D_1=\sqrt{A^{2}_{1}+A^{2}_{2}}$; $D_2=\sqrt{A^{2}_{3}+A^{2}_{4}}$;
+
+Finally the scalar product and the equation desired is as follows:
+
+\begin{equation}
+  \vec{r}_1\cdot\vec{r}_2  = \frac{p_{1}p_{2}[D_{1}cos(f_2)cos(\gamma_1-f_1)+D_2sin(f_2)cos(\psi_1-f_1)]}{[1+e_{1}cos(f_1)][1+e_{2}cos(f_2)]}
+\end{equation}
+
+\begin{equation} \label{eq:R}
+\begin{split}
+      R  = p^2_{1}p^2_{2}[D_{1}cos(f_2)cos(\gamma_1-f_1)+D_2sin(f_2)cos(\psi_1-f_1)]^2\\
+      -p^2_{1}p^2_{2}+S^2\big[p^2_{1}[1+e_{2}cos(f_2)]^2+p^2_{2}[1+e_{1}cos(f_1)]^2\big]\\
+      -2S^{2}p_{1}p_{2}[D_{1}cos(f_2)cos(\gamma_1-f_1)+D_2sin(f_2)cos(\psi_1-f_1)]\\
+      \cdot[1+e_{1}cos(f_1)][1+e_{2}cos(f_2)]
+\end{split}
+\end{equation}
+
+This is equation \ref{eq:14} written with orbital parameters. The code works directly with the position vectors of equation \ref{eq:position}, which are also needed to obtain the margin $R_v$.
+
+Notice that Earth's rotation cannot affect the geometry analysis.
+
+\subsection{Basic algorithm} \label{basicalgorithm}
+The inputs needed are the following:
+\begin{itemize}
+    \item Mean motion ($n_i^*$)
+    \item Mean anomaly ($M_i^*$)
+    \item Eccentricity ($e_i^*$)
+    \item Inclination ($I_i^*$)
+    \item Argument of the perigee ($\omega_i^*$)
+    \item Longitude of the ascending node ($\Omega_i^*$)
+    \item Epoch time ($t_i^*$)
+    \item Earth radius ($a_e$)
+    \item Extra distance ($\Delta$)
+    \item Simulation time (\gls{simulationtime})
+    \item Standard gravitational parameter (\gls{mu}) 
+\end{itemize}
+
+The (*) inputs refer to parameters that are known for the satellite at a given epoch time ($t_i^*$). The analysis can be conducted at another time - simulation time ($t$) - denoted by any symbol. As the analysis is always between only two satellites, i=1,2.
+
+These are the steps needed to solve the visibility problem at a given time:
+\begin{enumerate}
+    \item Finding the time of perifocal passage T.
+    \begin{equation*}
+        M_i^*=n_i^*(t_i^*-T_i) \rightarrow T_i=t_i^*-\frac{M_i^*}{n_i^*}
+    \end{equation*}
+    \item Finding mean anomaly at simulation time.
+    \begin{equation*}
+        M_i=n_i(t-T_i)
+    \end{equation*}
+    \item Finding true anomaly using Newton-Raphson iteration method. \\
+    a) $E_{i_{0}}=M_i$ \\
+    b) $E_{i_{n+1}}=E_{i_{n}}+\frac{M_i+e_{i}sin(E_{i_{n}})-E_{i_{n}}}{1-e_{i}cos(E_{i_{n}})}$ \\
+    c) If $|E_{i_{n+1}}-E_{i_{n}}| > 10^{-8}$, set $E_{i_{n}}=E_{i_{n+1}}$ and go to b. \\
+    d) Else $E_i = E_{i_{n+1}}$ \\
+    e) $f_i= \arctan\Big(\frac{sin(E_i)\sqrt{1-e_i^2}}{cos(E_i)-e_i}\Big)$ \\
+    f) End.
+    \item Finding distance $r_i$ from Earth's center to satellite. \\
+    First, semi-major axis is found:
+    \begin{equation*}
+        a_i = \Big({\frac{\mu}{n_i^2}}\Big)^\frac{1}{3}
+    \end{equation*}
+    Second, periapsis distance is found:
+    \begin{equation*}
+        q_i=a_i\cdot(1-e_i)
+    \end{equation*}
+    Finally,
+    \begin{equation*}
+        r_i  = \frac{q_i(1+e_i)}{1+e_{i}cos(f_i)}
+    \end{equation*}
+    \item Finding $\vec{P_i}$ and $\vec{Q_i}$ from equation \ref{eq:euler} and the position vectors from equation \ref{eq:position}.
+    \item Determining visibility with equation \ref{eq:rv}. Positive $R_v$ means visibility, negative $R_v$ means non-visibility. 
+    \item End.
+\end{enumerate}
+
+\chapter{Interlink code}
+This section presents the basic modules implemented in Matlab to determine the visibility windows between satellites in a constellation. The whole code is available in the project repository.\footnote{\url{https://github.com/davidpuigpuig/interlink-matlab}} Hence, only the key modules are fully included and discussed hereunder.
+
+This code follows the arguments reviewed in section \ref{analyticapproach}. The explanation of the code will be led by the complexity, starting with the basic algorithm between two satellites at a given time and ending for a constellation during a period. 
+
+\section{Input parameters}
+The basic input parameters can be divided into two main areas: common parameters or constants and satellite orbital parameters. As far as the common parameters are concerned:
+\begin{itemize}
+    \item Earth radius (\gls{earthradius}): set to 6,378 km. 
+    \item Extra distance (\gls{extradistance}): set to 20 km. 
+    \item Simulation time (\gls{simulationtime}): anytime expressed as UNIX\footnote{Also referred to as POSIX time, is the number of seconds that have elapsed since 00:00:00 Thursday, 1 January 1970} UTC time. 
+    \item Standard gravitational parameter (\gls{mu}): $3.986\cdot10^{14} \big[\frac{m^3}{s^2}\big]$ for the Earth.
+\end{itemize}
+On the other hand, data related to each satellite (i=1,2) is:
+\begin{itemize}
+    \item Mean motion ($n_i^*$)
+    \item Mean anomaly ($M_i^*$)
+    \item Eccentricity ($e_i^*$)
+    \item Inclination ($I_i^*$)
+    \item Argument of the perigee ($\omega_i^*$)
+    \item Longitude of the ascending node ($\Omega_i^*$)
+    \item Epoch time ($t_i^*$)
+\end{itemize}
+
+As it can be noticed, common parameters are already known because they are defined by the celestial object (Earth), or chosen by the user (time and extra distance). The next step is to find a way to obtain satellites' data. As described in the requirements at section \ref{requirements}, \gls{tle} will give this starting point. 
+
+Two-line elements are a set of orbital elements and other data related to an Earth-orbiting object at an epoch time. This data is encoded in text files. Originally encoded in punch cards back in the seventies by the same providers as today, the \gls{norad} and the \gls{nasa}. They provide these sets through observation and mean values using SGP4 perturbation model.  
+
+\begin{lstlisting}[numbers=none]
+ISS (ZARYA)
+1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  2927
+2 25544  51.6416 247.4627 0006703 130.5360 325.0288 15.72125391563537
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.385]{images/TLE_Line_0.jpg}
+  \caption{Satellite Name}
+  \label{fig:tle0}
+\end{figure}
+
+\vspace*{-0.2in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.385]{images/TLE_Line_1.jpg}
+  \caption{First TLE line}
+  \label{fig:tle1}
+\end{figure}
+
+\vspace*{-0.2in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.385]{images/TLE_Line_2.jpg}
+  \caption{Second \gls{tle} line}
+  \cite{tlewiki}
+  \label{fig:tle2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{TLE parameters description}
+\label{tab:tle}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|c|
+>{\columncolor[HTML]{CBCEFB}}c |l|l|}
+\hline
+\multicolumn{4}{|c|}{\cellcolor[HTML]{FFCCC9}\textbf{Line 0}} \\ \hline
+\textbf{Field} & \cellcolor[HTML]{EFEFEF}\textbf{Column} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Description}} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Example}} \\ \hline
+1 & \multicolumn{1}{l|}{\cellcolor[HTML]{CBCEFB}01-24} & \cellcolor[HTML]{FFFFC7}Satellite name and designation & ISS (ZARYA) \\ \hline
+\multicolumn{4}{|c|}{\cellcolor[HTML]{FFCCC9}\textbf{Line1}} \\ \hline
+\textbf{Field} & \cellcolor[HTML]{EFEFEF}\textbf{Column} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Description}} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Example}} \\ \hline
+1 & 01 & Line Number of Element Data & 1 \\ \hline
+2 & 03-07 & Satellite Number & 25544 \\ \hline
+3 & 08 & Classification (U=Unclassified) & U \\ \hline
+4 & 10-11 & International Designator (Last two digits of launch year) & 98 \\ \hline
+5 & 12-14 & International Designator (Launch number of the year) & 067 \\ \hline
+6 & 15-17 & International Designator (Piece of the launch) & A \\ \hline
+7 & 19-20 & \cellcolor[HTML]{FFFFC7}Epoch Year (Last two digits of year) & 08 \\ \hline
+8 & 21-32 & \cellcolor[HTML]{FFFFC7}Epoch (Day of the year and fractional portion of the day) & 264.51782528 \\ \hline
+9 & 34-43 & First Time Derivative of the Mean Motion & -.00002182 \\ \hline
+10 & 45-52 & Second Time Derivative of Mean Motion (decimal point assumed) & 00000-0 \\ \hline
+11 & 54-61 & BSTAR drag term (decimal point assumed) & -11606-4 \\ \hline
+12 & 63 & Ephemeris type & 0 \\ \hline
+13 & 65-68 & Element number & 292 \\ \hline
+14 & 69 & \begin{tabular}[c]{@{}l@{}}Checksum (Modulo 10)\\ (Letters, blanks, periods, plus signs = 0; minus signs = 1)\end{tabular} & 7 \\ \hline
+\multicolumn{4}{|c|}{\cellcolor[HTML]{FFCCC9}\textbf{Line 2}} \\ \hline
+\textbf{Field} & \cellcolor[HTML]{EFEFEF}\textbf{Column} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Description}} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Example}} \\ \hline
+1 & 01 & Line Number of Element Data & 2 \\ \hline
+2 & 03-07 & Satellite Number & 25544 \\ \hline
+3 & 09-16 & \cellcolor[HTML]{FFFFC7}Inclination {[}Degrees{]} & 51.6416 \\ \hline
+4 & 18-25 & \cellcolor[HTML]{FFFFC7}Right Ascension of the Ascending Node {[}Degrees{]} & 247.4627 \\ \hline
+5 & 27-33 & \cellcolor[HTML]{FFFFC7}Eccentricity (decimal point assumed) & 0006703 \\ \hline
+6 & 35-42 & \cellcolor[HTML]{FFFFC7}Argument of Perigee {[}Degrees{]} & 130.5360 \\ \hline
+7 & 44-51 & \cellcolor[HTML]{FFFFC7}Mean Anomaly {[}Degrees{]} & 325.0288 \\ \hline
+8 & 53-63 & \cellcolor[HTML]{FFFFC7}Mean Motion {[}Revs per day{]} & 15.72125391 \\ \hline
+9 & 64-68 & Revolution number at epoch {[}Revs{]} & 56353 \\ \hline
+10 & 69 & Checksum (Modulo 10) & 7 \\ \hline
+\end{tabular}
+}
+\cite{Kelso}
+\end{table}
+
+Feeding the algorithm with the data highlighted in yellow in table \ref{tab:tle} is mandatory in order to let the code perform as expected. In reference to satellite data, two sets of \gls{tle} are needed to run the analysis.
+
+\section{Core algorithm}
+
+The first part developed must be the one that solves the visibility at a given time, for only two satellites, and without perturbations because a stationary orbit is considered. Then, through the data extracted from both \gls{tle}, the orbit for each satellite is determined for any time. The true anomaly is the parameter that changes, that is the reason why it is calculated inside the algorithm and \gls{tle} is not giving that parameter. 
+
+The most comfortable way to handle this data is to store it in a \textit{char} structure. Later on, the process of parsing all the data into each parameter will be described. 
+
+The basic algorithm is presented below, step by step, as defined in section \ref{basicalgorithm}. It has been simplified. It does not include preallocations or the definition of already known variables. After this, only conceptual descriptions will be made to explain the evolution from the core.    
+
+\begin{lstlisting}
+for i=1:2
+    
+a(i) = (mu/n(i)^2 )^(1/3);
+q(i) = a(i)*(1-e(i));
+
+% Step 1 - Finding unperturbed mean motion
+if e(i) >= 0 
+n(i) = n(i);
+else
+error('Eccentricity cannot be a negative value')
+end
+
+% Step 2 - Solving Mean Anomaly
+M(i) = n(i)*(t-T(i));
+
+% Step 3 - Finding true anomaly 
+if e(i) > 1
+Fn(i) = 6*M(i);
+error = 1;
+while error > 1e-8
+    Fn1(i) = Fn(i)+(M(i)-e(i)*sinh(Fn(i))+Fn(i))/(e(i)*cosh(Fn(i))-1);
+    error = abs(Fn1(i)-Fn(i));
+    Fn(i) = Fn1(i);
+end
+
+f(i) = atan((-sinh(Fn(i))*sqrt(e(i)^2-1))/(cosh(Fn(i))-e(i)));
+
+elseif e(i) == 1
+A(i) = (3/2)*M(i);
+B(i) = (sqrt(A(i)^2+1)+A(i))^(1/3);
+C(i) = B(i)-1/B(i);
+f(i) = 2*atan(C(i));
+
+elseif e(i) < 1 && e(i) >= 0
+% Convert mean anomaly to true anomaly.
+% First, compute the eccentric anomaly.
+Ea = Keplers_Eqn(M(i),e(i));
+
+% Compute the true anomaly f.
+y = sin(Ea)*sqrt(1-e(i)^2)/(1-e(i)*cos(Ea));
+z = (cos(Ea)-e(i))/(1-e(i)*cos(Ea));
+
+f(i) = atan2(y,z);
+
+else
+error('Eccentricity cannot be a negative value')
+end
+
+% Step 4 - Finding primary body center to satellite distance
+r(i) = (1+e(i))*q(i)/(1+e(i)*cos(f(i)));
+
+% Step 5 - Finding standard orientation vectors
+Px(i) = cos(omega(i))*cos(RAAN(i))-sin(omega(i))*sin(RAAN(i))*cos(inc(i));
+Py(i) = cos(omega(i))*sin(RAAN(i))+sin(omega(i))*cos(RAAN(i))*cos(inc(i));
+Pz(i) = sin(omega(i))*sin(inc(i));
+Qx(i) = -sin(omega(i))*cos(RAAN(i))-cos(omega(i))*sin(RAAN(i))*cos(inc(i));
+Qy(i) = -sin(omega(i))*sin(RAAN(i))+cos(omega(i))*cos(RAAN(i))*cos(inc(i));
+Qz(i) = cos(omega(i))*sin(inc(i));
+
+% Step 6 - Finding components of the primary body center to satellite vector in the orbital plane
+xi(i) = r(i)*cos(f(i));
+eta(i) = r(i)*sin(f(i));
+
+% Step 7 - Finding primary body center to satellite vector
+r_fullvector = xi(i)*[Px(i) Py(i) Pz(i)] + eta(i)*[Qx(i) Qy(i) Qz(i)];
+for j=1:3
+r_vector(i,j) = r_fullvector(j);
+end
+
+% Step 8 - Finding Parameter or Semi-parameter
+parameter(i) = a(i)*(1-e(i)^2);
+    
+end
+
+% Step 9 - Solving visibility equation
+
+sat1=1;
+sat2=2;
+
+r1 = r_vector(sat1,:);
+r2 = r_vector(sat2,:);
+r12 = r2 - r1;
+
+% Closest point to the primary body center on the segment that joins both satellites
+if dot(r12,r12) == 0
+k_segment = 0; % Both satellites are at the same position
+else
+k_segment = min(1, max(0, -dot(r1,r12)/dot(r12,r12)));
+end
+
+% Margin between the segment and the primary body plus the extra radius
+Rv = norm(r1 + k_segment*r12) - S;
+
+% Step 10: Print Results for the given epoch time 
+pair_result = 'The result for %s%s and %s%s at %s is %d ';
+visibility = '--- Direct line of sight';
+non_visibility= '--- Non-visibility';
+
+t_todatetime = datetime(t, 'ConvertFrom', 'posixtime');
+
+result_to_log = sprintf(pair_result, ID{sat1}, designation{sat1}, ID{sat2}, designation{sat2}, t_todatetime, Rv);
+fprintf(result_to_log); % Command window print
+
+if Rv > 0
+disp(visibility); % Command window print
+fprintf(fid_log, '%s: %s%s\n', datestr(datetime('now', 'TimeZone', 'UTC')), result_to_log, visibility); % Appending visibility analysis result to log file
+else
+disp(non_visibility); % Command window print
+fprintf(fid_log, '%s: %s%s\n', datestr(datetime('now', 'TimeZone', 'UTC')), result_to_log, non_visibility); % Appending visibility analysis result to log file
+end
+\end{lstlisting}
+
+\section{Orbit tracking and simulation time}
+Once the basic solution for the visibility between two satellites is available, the next logical step is to implement a period analysis to find communication windows, not only moments. For this, some new parameters need to be defined:
+\begin{itemize}
+    \item Simulation start time
+    \item Simulation end time
+    \item Time divisions or increment
+\end{itemize}
+
+This can be achieved by a loop and the determination of the orbit. As discussed previously in section \ref{visibilityproblem}, there are two kinds of approaches, one being a lot more complex than the other. The first one is to consider the stationary orbit. In this case, only the loop in time is needed as the only orbital parameter changing is the true anomaly (\gls{trueanomaly}) and this is solved in the previous method. The second one uses a perturbation model and, in contrast, implies almost all used orbital parameters changing over time.   
+
+\vspace{1in}
+Stationary orbit approach is as follows:
+\begin{lstlisting}
+for t=start_time_unix:increment:end_time_unix % Simulation time and time discretization
+    for i=1:2
+        % CORE ALGORITHM
+    end
+end
+\end{lstlisting}
+
+For the second approach the code has been adapted to work with the SGP4 function developed by Meysam Mahooti for Matlab in 2017. \cite{Mahooti2017} The function needs the time since the epoch of the \gls{tle} of each satellite, in minutes. It returns the position of the satellite and its updated orbital parameters. The perturbation model (SGP4) approach is as follows:
+\begin{lstlisting}
+for t=start_time_unix:increment:end_time_unix % Simulation time and time discretization
+    for i=1:2
+        tsince = (t - OrbitData.epoch(i))/60; % from [s] to [min]
+        [pos, vel, OrbitDataProp] = sgp4(tsince, OrbitData, i); % calling SGP4 function
+        r_fullvector = pos*1000; % from [km] to [m]
+        % CORE ALGORITHM
+    end
+end
+\end{lstlisting}
+
+\section{Constellation module}
+Satellites' data is stored in structures. This helps in the identification task. If 10 satellites are given as input, in ascending order, we will have satellite 1,2,3,...,8,9,10. With the process designed down below, it is possible to cover all pairs of satellites in an efficient way. Satellite 1 is paired with all the others, satellite 2 with all the others except 1, satellite 3 with all the others except satellite 1 and satellite 2, etc. Using this technique, repetitions are avoided.  
+
+The position of a satellite at a given time does not depend on the satellite it is paired with. For this reason, the calculation is divided into two parts. First, the positions of each satellite are calculated once for all the time steps and stored. Then, a two-loop `for' goes through the pairs, reads the stored positions of both satellites and solves the visibility equation for all the time steps at once, using matrix operations.
+
+This makes a big difference in large constellations. With 36 satellites and 1,001 time steps, the perturbation model runs 36,036 times. Calculating the positions again for each of the 630 pairs would require 1,261,260 runs.
+
+\begin{lstlisting}
+sim_times = start_time_unix:increment:end_time_unix; % Simulation time and time discretization
+
+% Positions of each satellite
+for i=1:num_satellites
+    for step_count=1:num_steps
+        t = sim_times(step_count);
+        tsince = (t - OrbitData.epoch(i))/60; % from [s] to [min]
+        [pos, vel, OrbitDataProp] = sgp4(tsince, OrbitData, i);
+        % CORE ALGORITHM (steps 1 to 8)
+        r_vector(step_count,:,i) = r_fullvector;
+    end
+end
+
+% Visibility of each pair, for all the time steps at once
+num_pairs = 0;
+for sat1=1:num_satellites-1
+    for sat2=sat1+1:num_satellites
+        num_pairs = num_pairs + 1;
+        r1 = r_vector(:,:,sat1);
+        r2 = r_vector(:,:,sat2);
+        r12 = r2 - r1;
+        k_segment = min(1, max(0, -sum(r1.*r12,2)./sum(r12.^2,2)));
+        k_segment(sum(r12.^2,2) == 0) = 0; % Both satellites are at the same position
+        Rv(:,num_pairs) = sqrt(sum((r1 + k_segment.*r12).^2,2)) - S;
+    end
+end
+\end{lstlisting}
+
+\section{Features}
+The following subsections are a summary of the main extra features implemented in the code.
+
+\subsection{Satellites' input}
+When running a satellite to satellite visibility analysis, there are three different ways to input constellations:
+\begin{itemize}
+    \item Hard-coded TLE examples 
+    \item TXT TLE file 
+    \item Pasting TLE
+\end{itemize}
+
+This module adapts the TLE function developed by Tyler G. R. Reid for Matlab in 2017. \cite{tylertle2017} Basically, it applies a logic that parses all the given data to build a structure with all the parameters for each satellite. It was a personal development to implement the paste method as it can potentially be a very user-friendly method. The original implementation, also adapted to the study, is a TXT file reading method.
+
+The following figure is presented to understand more the data structure obtained in the code.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.44]{images/DataStructure.png}
+  \caption{TLE Data Structure}
+  \label{fig:datastructure}
+\end{figure}
+
+\subsection{Celestial object system input}
+The Celestial object system module lets the user select another primary body other than Earth assuming that TLE for other planets such as Mars are available. The input parameters are the following:
+\begin{itemize}
+    \item Primary body radius (\gls{earthradius})
+    \item Extra distance (\gls{extradistance})
+    \item Standard gravitational parameter (\gls{mu})
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.4]{images/MarsSat.jpg}
+  \caption{\textit{MarCO} satellite heading to Mars}
+  \cite{Lee2018}
+  \label{fig:marssat}
+\end{figure}
+
+\subsection{Simulation time input}
+In this module the user is asked to run a simulation from now to tomorrow, or to select a custom input following the format given in this example: 22-Jan-2019 13:22:22. The desired number of time divisions is also required.
+
+\subsection{Plots and animations}
+This module runs at the end of the analysis to avoid affecting the run-time of the simulation. In order to do that, all the calculations are stored in preallocated matrices during the analysis. 
+
+This module also uses a function by the previously mentioned Tyler G. R. Reid to adapt to \gls{eci} frame and gives that to a 3D Earth Plot developed by Bruno Luong. \cite{Luong2014} Again, this was adapted and further developed for the study. The live plot explained below is a personal implementation added for the purpose of the study.
+
+It asks to select one of the following options:
+\begin{itemize}
+    \item \textbf{Static plot}: displays a 3D plot of the Earth (showing its initial position referring to rotation) and prints the trace each satellite left and its starting point with a unique color for each satellite.
+    \item \textbf{Live plot}: same as mentioned above but the plot is printed in real-time step by step (live simulation time). It computes the analysis for each pair of satellites and shows in green if there is direct line of sight between satellites. It also gives as output an MP4 file with the recorded animation.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.295]{images/StaticPlot.png}
+  \caption{Static plot}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.30]{images/LivePlot.png}
+  \caption{Live plot}
+\end{figure}
+
+\subsection{Logging}
+In order to register what happens in Matlab while running simulations a LOG file is generated by the code. This lets users explore simulations - useful in Linux based systems - and work in an agile way when evaluating and understanding the outcome given by the program, even after closing the Matlab session.
+
+For each pair of satellites, the file contains the percentage of time with visibility and the start and end of each visibility window. The \textit{detailed\_log} option adds the result of each time step. It is disabled by default because writing so many lines slows down the simulation.
+
+\subsection{Data analytics}
+Data analytics is one of the areas that has grown the most in recent years. Following that trend, a structured data model was created to store all the calculations for each pair of satellites and each time step. Then all the data is dumped into a CSV file at the end of the simulation, again, to avoid affecting the run-time of the visibility analysis. Using that information in a data analytics tool - such as \textit{Power BI} - brings the opportunity to quickly navigate through the data and provides a clear understanding. As a consequence, that turns this feature into a very powerful tool.   
+
+\subsection{Pathfinding algorithm}
+This algorithm is further developed in the next chapter. The basic idea behind it is to find the quickest path - in terms of time - between two satellites. It closes the loop for one of the possible final applications of this study. Although it is out of scope, it was worth some research. 
+
+\chapter{Communications architecture}
+Since the early days of the space race, the idea of being capable of communicating using satellites was carefully considered. Even before the space race's start, the potential application of rocketry awoke brilliant ideas in brilliant people such as Arthur C. Clarke. The famous British science fiction writer made accurate predictions years before satellites became a reality. In his paper \textit{Extra-Terrestrial Relays} published in \textit{Wireless World} in 1945, he stated that contributions in rocketry from Tsiolkovski, or Wernher von Braun - who designed the V2 rockets used in the war that had just ended that same year - could be effectively applied in peaceful pioneer applications. 
+
+Many of the first satellites developed at the early stage were based on passive behavior. A clear example of that is \textit{Echo 1}, \gls{nasa}'s first communications satellite, which was basically a balloon with the purpose of mirroring radio communications.
+
+\vspace*{0.05in}
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.25]{images/Balloon.jpg}
+  \caption{\textit{Echo 1} balloon satellite}
+  \cite{Administrator2015}
+  \label{fig:echo1}
+\end{figure}
+
+Communications architecture refers to the configuration of satellites and ground stations in a space system, and the network of communication links that transfers information between them. The communication links can be either between ground station and satellite or between two satellites. Satellite to satellite communication is sometimes referred to as an \gls{isl}. Communication from ground station to satellite is called uplink while communication from satellite to ground is called downlink.
+
+This architecture is defined by the application and its specifications. As already mentioned in this study in constellation design, these architectures can be defined by: 
+\begin{itemize}
+    \item \textbf{Orbit height}: \gls{leo}, \gls{meo}, \gls{geo}
+    \item \textbf{Specific orbit configurations}: Molniya orbits give more coverage in northern latitudes as the perigee is fixed on the southern part of the Earth and the eccentricity leads to spending most of the time covering the north.
+    \item \textbf{Use of satellite interlink}: making use of the constellation \gls{isl} redefines the architecture more than any other parameter. Previous specifications define coverage, and in fact, is the end or starting point for a communication. However, interlink between satellites opens a complex and innovative way to transfer data in constellations.
+    \item \textbf{RF spectrum}: electromagnetic spectrum of the wave carrying the data. The higher frequency bands typically give access to wider bandwidths, but are also more susceptible to signal degradation due to ‘rain fade’\footnote{The absorption of radio signals by atmospheric rain, snow or ice}.
+    \item \textbf{Data rate}: the quantity of information per unit time transferred between the satellite and ground station. The higher the data rate, the larger the transmitter power and antenna size required.
+    \item \textbf{Link availability}: visibility windows between ground stations or users, and satellites; and between satellites in constellations.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.8]{images/InterLink.png}
+  \caption{Basic satellite communication links}
+  \cite{Ajala2014}
+  \label{fig:basicinterlink}
+\end{figure}
+
+As far as the communication bands are concerned, the following are the commonly used:
+\begin{itemize}
+    \item \gls{vhf}: 30 to 300 MHz
+    \item \gls{uhf}: 300 MHz to 3 GHz
+    \item L band: 1 to 2 GHz
+    \item S band: 2 to 4 GHz
+    \item C band: 4 to 8 GHz
+    \item X band: 8 to 12 GHz
+    \item Ku band: 12 to 18 GHz
+    \item K band: 18 to 27 GHz
+    \item Ka band: 27 to 40 GHz
+    \item Optical (Laser Communication): 100 to 800 THz
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.6]{images/FrequencyBands.jpg}
+  \caption{Frequency bands involved in communications}
+  \cite{2018SatelliteBands}
+  \label{fig:freqbands}
+\end{figure}
+
+Focusing on data manipulation, the basic steps are encoding/decoding, modulation/demodulation and forward error correction. Encoding refers to changing the format of the data or encrypting. Modulation is about changing the frequency and the amplitude of the carrier. Lastly, forward error correction designates the process to control errors in data transmission due to noise introduced in the signal by the environment. 
+
+Without any doubt, communication is one of the most important applications for satellites. This present study brings a solution to the visibility windows problem between satellites. That is only an intermediate step. The final utilization for the results obtained is a better planning for data transfers in current constellations making use of the visibility paths discovered. Additionally, it can be a useful tool to design new constellations based on more efficient communication.
+
+\section{Data transfer time optimization}
+The ability to quickly share data between satellites leads to new possibilities in the industry. \textit{CubeSats} are becoming a promising platform. They are significantly more affordable to build and launch but, at the same time, they struggle to transmit high-rate data down to Earth due to power and size limitations. This is improving thanks to advances in previously mentioned laser communications. \cite{Mohney2018}
+
+``The new laser-pointing platform for \textit{CubeSats}, which is detailed in the journal Optical Engineering, enables CubeSats to downlink data using fewer on-board resources at significantly higher rates than is currently possible. Rather than send down only a few images each time a \textit{CubeSat} passes over a ground station, the satellites should be able to downlink thousands of high-resolution images with each flyby.'' \cite{Chu2018}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.33]{images/InterLinkLaser.jpg}
+  \caption{Laser inter-satellite data link}
+  \cite{interlinkesa}
+  \label{fig:interlinkesa}
+\end{figure}
+
+The previous quote describing the advances in laser communication for \textit{CubeSats} - nonetheless, can be applied to satellites in general - makes an important statement. It claims that images are sent every time a satellite passes through ground stations. Applying the same optical link principles between satellites and managing the network provided by the constellation can be a game-changer. It is setting a new definition for real-time data. The key advantages are the following:
+\begin{itemize}
+    \item \textbf{Low latency}: if it is efficiently implemented, sending data between satellites in a \gls{leo} constellation should not add much latency because distances are still short compared to \gls{meo} and \gls{geo} satellites. 
+    \item \textbf{Full indirect coverage}: real-time could be ideally true. Things happening on one side of the Earth could reach a ground station on the other side thanks to the satellite network provided by the constellation.   
+    \item \textbf{Load balanced}: to achieve an efficient workload in each satellite, the paths should be optimized. Instead of sending the data to all visible satellites, the quickest path can be determined beforehand using the solution provided by the algorithm explained below. 
+\end{itemize}
+
+As always, it comes with some downsides. The laser is affected by atmospheric conditions. Humidity can degrade speeds while fog and clouds can even block transmissions. However, the presented algorithm is not bound to any specific technology. It is only a pathfinding algorithm that can serve all technologies involved in satellite communication systems.  
+
+\section{Pathfinding algorithm}
+Finding the shortest path between two satellites is a quite complex problem. Take into account a large satellite constellation and think about the number of possible paths and the way to explore them.
+
+This problem has a long history in graph structured data. It is called pathfinding and it is applied in \textit{Google Maps,} for instance. Locations are represented as nodes and, distance between locations, as arrows with a distance value. 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.24]{images/Graph.png}
+  \caption{Graph structure}
+  \cite{Elgabry2016}
+  \label{fig:graph}
+\end{figure}
+
+Applying algorithms such as A* or Dijkstra, it is possible to quickly determine the shortest path between two nodes. It is not necessary to examine all possible paths. These algorithms eliminate paths either using educated guesses (heuristics) or distance from source to final node to find the optimal path. 
+
+In the case studied here some \textbf{key problems} are found:
+\begin{itemize}
+    \item All nodes are related to each other.
+    \item Instead of distance, link value is time. The implication of that is huge. Each link value dynamically changes depending on the path evaluated. The visibility window time that links two satellites has to be later than the last evaluated relationship. 
+\end{itemize}
+
+Then, to approach the problem some \textbf{hypotheses and requirements} will be set:
+\begin{enumerate}
+    \item The number of jumps from sender to receiver is not limited. As no satellite is visited twice, a constellation with $N$ satellites has paths with $N-1$ jumps at most.
+    \item Travel time for the data from the sender to the receiver is neglected. However, it can be included as a constant value in the transfer time defined by the user to simulate data processing for the receiver.
+    \item Going back to an already evaluated satellite is not possible. It would be inefficient as that is not a logical time-saving path.
+    \item Time cannot go backwards at any time.
+    \item Obviously, the analysis will be made for the period studied in the simulation.
+\end{enumerate}
+
+The \textbf{custom algorithm} implemented consists of the following basic steps:
+\begin{enumerate}
+    \item Input of satellite sender, satellite receiver and transfer time.
+    \item Creation of a data structure containing the start time, the end time and the total time for all visibility windows for each pair of satellites. It is needed to store them chronologically.
+    \item Modifying the previous data structure to store and order the visibility windows that last at least the transfer time given as input.
+    \item Finding the earliest arrival time to each satellite with one jump from the sender. Each transfer uses the first visibility window with enough time left to send the data.
+    \item Repeating the search with one more jump each time. It starts from the arrival times already found, so time never goes backwards. If the data arrives at a satellite earlier than before, the new arrival time and the previous satellite are stored.
+    \item Stopping when one more jump does not improve any arrival time.
+    \item Going back from the receiver to the sender through the stored satellites to obtain the quickest path. If two paths are equally quick, the one with fewer jumps is chosen.
+\end{enumerate}
+
+It is not necessary to examine all possible paths. The arrival time to each satellite is the only information needed to evaluate the next jump, because arriving earlier is never a disadvantage: the data can wait in the satellite until the next window. The code also gives the quickest paths with exactly one, two and three jumps, to compare them with the general solution.
+
+Below is a sample of how the visibility windows are filtered by the condition of lasting at least the input transfer time, and how the quickest path is found. The complete code can be found in the project repository.\footnote{\url{https://github.com/davidpuigpuig/interlink-matlab}}
+
+\begin{lstlisting}
+% Windows per pair able to transfer the required data
+for sat1=1:num_satellites-1
+
+for sat2=sat1+1:num_satellites
+i=sat1;
+j=sat2;
+for x=1:2
+y = 0;
+for num_windows=1:max_windows
+if WindowsData.time(i,j,num_windows) >= transfer_time && WindowsData.start(i,j,num_windows) > 0
+y = y + 1;
+WindowsDataFirst.start(i,j,y) = WindowsData.start(i,j,num_windows);
+WindowsDataFirst.end(i,j,y) = WindowsData.end(i,j,num_windows);
+WindowsDataFirst.time(i,j,y) = WindowsData.time(i,j,num_windows);
+end
+end
+
+i=sat2;
+j=sat1;
+
+end
+
+end
+
+end
+
+% Quickest Path with any number of jumps
+% Row k contains the earliest arrival time to each satellite with a maximum of k-1 jumps
+arrival = inf(num_satellites, num_satellites);
+previous_sat = zeros(num_satellites, num_satellites);
+jump_start = zeros(num_satellites, num_satellites);
+arrival(1,start_sat) = start_time_unix;
+
+for k=2:num_satellites
+arrival(k,:) = arrival(k-1,:);
+for sat1=1:num_satellites
+if isinf(arrival(k-1,sat1))
+continue
+end
+for sat2=1:num_satellites
+% First window with enough time left to transfer the data
+possible_start = max(WindowsDataFirst.start(sat1,sat2,:), arrival(k-1,sat1));
+window = find(WindowsDataFirst.end(sat1,sat2,:) - possible_start >= transfer_time, 1);
+if ~isempty(window) && possible_start(window) + transfer_time < arrival(k,sat2)
+arrival(k,sat2) = possible_start(window) + transfer_time;
+previous_sat(k,sat2) = sat1;
+jump_start(k,sat2) = possible_start(window);
+end
+end
+end
+if isequal(arrival(k,:), arrival(k-1,:))
+break % More jumps do not improve any arrival time
+end
+end
+
+% Going back from the receiver to the sender. Between equally quick paths, the one with fewer jumps is chosen
+QuickestPath = struct('sat_start', [], 'sat_end', [], 'start', [], 'end', [], 'total_time', []);
+[quickest_arrival, k] = min(arrival(:,end_sat));
+if ~isinf(quickest_arrival)
+sat2 = end_sat;
+while sat2 ~= start_sat
+while previous_sat(k,sat2) == 0
+k = k-1;
+end
+QuickestPath.sat_start = [previous_sat(k,sat2), QuickestPath.sat_start];
+QuickestPath.sat_end = [sat2, QuickestPath.sat_end];
+QuickestPath.start = [jump_start(k,sat2), QuickestPath.start];
+QuickestPath.end = [arrival(k,sat2), QuickestPath.end];
+sat2 = previous_sat(k,sat2);
+k = k-1;
+end
+QuickestPath.total_time = QuickestPath.end - start_time_unix;
+end
+\end{lstlisting}
+
+\chapter{Results}
+
+\section{Visibility windows}
+The results obtained  using the code are presented by solving the visibility windows for representative constellations. The selected constellations are described below:
+
+\begin{table}[H]
+\centering
+\caption{Tested constellations}
+\label{tab:resultcons}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{|c|c|c|c|l|}
+\hline
+\rowcolor[HTML]{EFEFEF} 
+\textbf{Orbit type} & \textbf{Name} & \textbf{Company} & \textbf{Number of satellites} & \multicolumn{1}{c|}{\cellcolor[HTML]{EFEFEF}\textbf{Description}} \\ \hline
+\cellcolor[HTML]{CBCEFB}\textbf{LEO} & Iridium (original) & Motorola & 34 & \begin{tabular}[c]{@{}l@{}}Provides L-band voice and data coverage to satellite phones, \\ pagers and integrated transceivers over the entire Earth surface.\end{tabular} \\ \hline
+\cellcolor[HTML]{CBCEFB}\textbf{MEO} & O3B & O3b Networks Ltd. & 20 & \begin{tabular}[c]{@{}l@{}}Ka-based satellites providing voice and data communications to \\ mobile operators and Internet service providers.\end{tabular} \\ \hline
+\cellcolor[HTML]{CBCEFB}\textbf{GEO} & Anik & Telesat Canada & 4 & \begin{tabular}[c]{@{}l@{}}Not an actual constellation but will be used as a test for \\ geostationary constellations.\end{tabular} \\ \hline
+\end{tabular}
+}
+\end{table}
+
+The analysis takes perturbations into account, using the SGP4 function. The atmosphere effect is set to 20,000 meters. All \gls{tle} data - for all satellites in the previously mentioned constellations - is provided by \gls{norad} and can be found in \textit{Celestrak}, a website run by Dr. T.S. Kelso. \cite{Kelso2019}
+
+The following graphs are drawn from the data calculated by the code for each pair of satellites and each time step.
+
+\subsection{Iridium analysis}
+This analysis solved the visibility problem for 36 (34 in the constellation and 2 dummy ones) satellites during 24 hours (from 2019-05-07 12:00:00 to 2019-05-08 12:00:00). This means 630 combinations of satellite pairs. The number of time divisions (steps - 1) in the simulation for each pair is 1,000. The whole simulation solved the visibility problem 630,630 times and took less than 20 seconds, without counting the CSV file and the plots. It was run with Matlab R2021a on a laptop with an AMD Ryzen 7 5800H processor and 32 GB of RAM. 
+
+\gls{tle} data was obtained on May 7, 2019 from \textit{Celestrak}. The exact data is available in the project repository, in the folder \textit{TLE Input Files}. The following were the satellites given to the code as input:
+\begin{multicols}{3}
+\begin{itemize}
+    \item IRIDIUM 7 
+    \item IRIDIUM 5 
+    \item IRIDIUM 4 
+    \item IRIDIUM 914 
+    \item IRIDIUM 16 
+    \item IRIDIUM 911 
+    \item IRIDIUM 17
+    \item IRIDIUM 920 
+    \item IRIDIUM 921 
+    \item IRIDIUM 26 
+    \item IRIDIUM 46 
+    \item IRIDIUM 22 
+    \item IRIDIUM 29
+    \item IRIDIUM 33
+    \item IRIDIUM 28 
+    \item IRIDIUM 36 
+    \item IRIDIUM 39 
+    \item IRIDIUM 38 
+    \item IRIDIUM 42
+    \item IRIDIUM 44
+    \item IRIDIUM 45
+    \item IRIDIUM 24
+    \item IRIDIUM 54
+    \item IRIDIUM 51
+    \item IRIDIUM 61
+    \item IRIDIUM 57
+    \item IRIDIUM 63
+    \item IRIDIUM 69
+    \item IRIDIUM 71
+    \item IRIDIUM 73
+    \item IRIDIUM 82
+    \item IRIDIUM 2
+    \item IRIDIUM 96
+    \item IRIDIUM 97
+\end{itemize}
+\end{multicols}
+
+As expected for the constellation design of this LEO constellation, there are pairs with permanent visibility (31) and many others with permanent non-visibility (203). The other 396 pairs alternate between both states. A specific case where something interesting happens is the analysis for IRIDIUM 7 and IRIDIUM 2. Down below, the plots:
+\begin{enumerate}
+    \item Visibility periods: treated as a boolean, 1 means visibility and 0 means non-visibility.
+    \item Visibility result: parameter in the algorithm that decides if there is visibility between two satellites. Negative means visibility and positive, non-visibility. It is the visibility margin with the opposite sign.
+    \item Visibility margin: this parameter is the distance from the surface of the Earth, plus the extra distance, to the segment traced between satellites ($R_v$).
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/iridium7_iridium2_visibility.pdf}
+  \caption{IRIDIUM 7 - IRIDIUM 2 visibility analysis}
+\end{figure}
+
+As it can be seen in the plots, the behavior is driven by the periodicity of the orbital movement. The waveform is quite characteristic. In this case, most of the time visibility is not possible: the satellites see each other during 24\% of the day. The seven visibility windows are concentrated between 21:28 and 05:01, with only a few interruptions.   
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/iridium_orbits.png}
+  \caption{Orbit plots for Iridium simulation}
+\end{figure}
+
+\subsection{O3B analysis}
+This analysis solved the visibility problem for 20 satellites during 24 hours (from 2019-05-07 12:00:00 to 2019-05-08 12:00:00). This means 190 combinations of satellite pairs. The number of time divisions (steps - 1) in the simulation for each pair is 1,000. The whole simulation solved the visibility problem 190,190 times.
+
+\gls{tle} data was obtained on May 7, 2019 from \textit{Celestrak}. The exact data is available in the project repository, in the folder \textit{TLE Input Files}. The following were the satellites given to the code as input:
+\begin{multicols}{3}
+\begin{itemize}
+    \item O3B FM5
+    \item O3B FM4
+    \item O3B FM2
+    \item O3B PFM
+    \item O3B FM3
+    \item O3B FM7
+    \item O3B FM6
+    \item O3B FM8
+    \item O3B FM10
+    \item O3B FM11
+    \item O3B FM12
+    \item O3B FM9
+    \item O3B FM15
+    \item O3B FM16
+    \item O3B FM14
+    \item O3B FM13
+    \item O3B FM20
+    \item O3B FM19
+    \item O3B FM17
+    \item O3B FM18
+\end{itemize}
+\end{multicols}
+
+As expected for the constellation design of this MEO constellation we have more visibility overall compared to previously analyzed LEO constellation due to the greater orbit heights. The chosen case is the analysis for O3B FM10 and O3B FM16. Down below, the plots:
+\begin{enumerate}
+    \item Visibility periods: treated as a boolean, 1 means visibility and 0 means non-visibility.
+    \item Visibility result: parameter in the algorithm that decides if there is visibility between two satellites. Negative means visibility and positive, non-visibility. It is the visibility margin with the opposite sign.
+    \item Visibility margin: this parameter is the distance from the surface of the Earth, plus the extra distance, to the segment traced between satellites ($R_v$).
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/o3bfm10_o3bfm16_visibility.pdf}
+  \caption{O3B FM10 - O3B FM16 visibility analysis}
+\end{figure}
+
+As it can be seen in the plots, there is permanent visibility between these two satellites. They follow almost the same orbit, separated by an angle of about 31 degrees, so the distance between them hardly changes. The visibility margin stays close to 7,500 km during the whole day.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/o3b_orbits.png}
+  \caption{Orbit plots for O3B simulation}
+\end{figure}
+
+\subsection{Anik satellites analysis}
+This analysis solved the visibility problem for 4 satellites during 24 hours (from 2019-05-07 12:00:00 to 2019-05-08 12:00:00). This means 6 combinations of satellite pairs. The number of time divisions (steps - 1) in the simulation for each pair is 1,000. The whole simulation solved the visibility problem 6,006 times. 
+
+\gls{tle} data was obtained on May 7, 2019 from \textit{Celestrak}. The exact data is available in the project repository, in the folder \textit{TLE Input Files}. The following were the satellites given to the code as input:
+\begin{multicols}{3}
+\begin{itemize}
+    \item ANIK G1
+    \item ANIK F2
+    \item ANIK F1R
+    \item ANIK F3
+\end{itemize}
+\end{multicols}
+
+As expected for the constellation design of this GEO constellation we have more visibility overall compared to previously analyzed LEO constellation due to the greater orbit heights. Unless the geometry places two satellites on opposite sides of the Earth, there is permanent visibility between satellites. This is the case for the 6 pairs analyzed here. The chosen case is the analysis for ANIK F1R and ANIK G1. Down below, the plots:
+\begin{enumerate}
+    \item Visibility periods: treated as a boolean, 1 means visibility and 0 means non-visibility.
+    \item Visibility result: parameter in the algorithm that decides if there is visibility between two satellites. Negative means visibility and positive, non-visibility. It is the visibility margin with the opposite sign.
+    \item Visibility margin: this parameter is the distance from the surface of the Earth, plus the extra distance, to the segment traced between satellites ($R_v$).
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/anikf1r_anikg1_visibility.pdf}
+  \caption{Anik F1R - Anik G1 visibility analysis}
+\end{figure}
+
+As it can be seen in the plots, there is permanent visibility between these two satellites. Both are geostationary and occupy almost the same orbital position, so the visibility margin stays close to 35,760 km, their height above the Earth minus the extra distance.
+
+In figure \ref{fig:aniksim}, the plot shows three starting points for four satellites. The starting points of two satellites are so close together that they cannot be told apart.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/anik_orbits.png}
+  \caption{Orbit plots for Anik satellites simulation}
+  \label{fig:aniksim}
+\end{figure}
+
+\section{Pathfinding}
+Following the approach set in the previous section, some inter-satellite data transfers will be evaluated for each representative constellation. As implemented in the code, four cases are going to be simulated:
+\begin{itemize}
+    \item \textbf{One jump}: direct contact between the two subject satellites, sender and receiver. 
+    \item \textbf{Two jumps}: the data is sent to an intermediate satellite before reaching the actual receiver.
+    \item \textbf{Three jumps}: the data is sent to two intermediate satellites before reaching the actual receiver.
+    \item \textbf{Any number of jumps}: the general solution, which gives the quickest path without setting the number of jumps.
+\end{itemize}
+
+The data transfer time is set to 100 seconds, for the same constellations and period studied in the previous section (from 2019-05-07 12:00:00 to 2019-05-08 12:00:00).
+
+\subsection{Pathfinder in LEO}
+
+\begin{table}[H]
+    \centering
+    \caption{One-jump LEO case}
+    \label{tab:path-leo-1}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|}
+        \hline
+        One-jump case & \textbf{Sender} & \textbf{Receiver} \\ \hline
+        Satellite & IRIDIUM 7 & IRIDIUM 2 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 21:28:48} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 21:30:28} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{34228 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Two-jumps LEO case}
+    \label{tab:path-leo-2}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|c|c|}
+        \hline
+        Two-jumps case & \textbf{Sender} & \textbf{Intermediate 1} & \textbf{Intermediate 1} & \textbf{Receiver} \\ \hline
+        Jump & \multicolumn{2}{c|}{Jump 1} & \multicolumn{2}{c|}{Jump 2} \\ \hline
+        Satellite & IRIDIUM 7 & IRIDIUM 4 & IRIDIUM 4 & IRIDIUM 2 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 12:00:00} & \multicolumn{2}{c|}{07/05/2019 19:03:21} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 12:01:40} & \multicolumn{2}{c|}{07/05/2019 19:05:01} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{100 seconds} & \multicolumn{2}{c|}{25501.6 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Three-jumps LEO case}
+    \label{tab:path-leo-3}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|c|c|c|c|}
+        \hline
+        Three-jumps case & \textbf{Sender} & \textbf{Intermediate 1} & \textbf{Intermediate 1} & \textbf{Intermediate 2} & \textbf{Intermediate 2} & \textbf{Receiver} \\ \hline
+        Jump & \multicolumn{2}{c|}{Jump 1} & \multicolumn{2}{c|}{Jump 2} & \multicolumn{2}{c|}{Jump 3} \\ \hline
+        Satellite & IRIDIUM 7 & DUMMY MASS 2 & DUMMY MASS 2 & IRIDIUM 69 & IRIDIUM 69 & IRIDIUM 2 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 12:00:00} & \multicolumn{2}{c|}{07/05/2019 12:34:33} & \multicolumn{2}{c|}{07/05/2019 12:36:13} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 12:01:40} & \multicolumn{2}{c|}{07/05/2019 12:36:13} & \multicolumn{2}{c|}{07/05/2019 12:37:53} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{100 seconds} & \multicolumn{2}{c|}{2173.6 seconds} & \multicolumn{2}{c|}{2273.6 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Quickest path in the LEO case with any number of jumps}
+    \label{tab:path-leo-any}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|c|c|c|}
+        \hline
+        General case & \textbf{Sender} & \textbf{Receiver} & \textbf{Start timestamp} & \textbf{End timestamp} & \textbf{Total since simulation start} \\ \hline
+        Jump 1 & IRIDIUM 7 & IRIDIUM 4 & 07/05/2019 12:00:00 & 07/05/2019 12:01:40 & 100 seconds \\ \hline
+        Jump 2 & IRIDIUM 4 & IRIDIUM 16 & 07/05/2019 12:01:40 & 07/05/2019 12:03:20 & 200 seconds \\ \hline
+        Jump 3 & IRIDIUM 16 & IRIDIUM 38 & 07/05/2019 12:03:20 & 07/05/2019 12:05:00 & 300 seconds \\ \hline
+        Jump 4 & IRIDIUM 38 & IRIDIUM 17 & 07/05/2019 12:05:00 & 07/05/2019 12:06:40 & 400 seconds \\ \hline
+        Jump 5 & IRIDIUM 17 & IRIDIUM 2 & 07/05/2019 12:06:40 & 07/05/2019 12:08:20 & 500 seconds \\ \hline
+    \end{tabular}}
+\end{table}
+
+The specific sender and receiver were chosen knowing that the first visibility window between them would be late in the simulation, as presented in the previous section. Taking a look at the tables, each additional jump gives an earlier arrival: 34,228 seconds with one jump, 25,501.6 seconds with two and 2,273.6 seconds with three.
+
+The general solution finds the quickest path with five jumps. The data arrives at the receiver 500 seconds after the start of the simulation, 4.5 times earlier than with three jumps. There is no waiting in any satellite, so the total time is only the sum of the five transfers. This shows that a path with more jumps can be much quicker in a \gls{leo} constellation, where the visibility windows between two specific satellites may take hours to appear.
+
+\subsection{Pathfinder in MEO}
+
+\begin{table}[H]
+    \centering
+    \caption{One-jump MEO case}
+    \label{tab:path-meo-1}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|}
+        \hline
+        One-jump case & \textbf{Sender} & \textbf{Receiver} \\ \hline
+        Satellite & O3B FM5 & O3B FM9 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 12:00:00} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 12:01:40} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{100 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Two-jumps MEO case}
+    \label{tab:path-meo-2}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|c|c|}
+        \hline
+        Two-jumps case & \textbf{Sender} & \textbf{Intermediate 1} & \textbf{Intermediate 1} & \textbf{Receiver} \\ \hline
+        Jump & \multicolumn{2}{c|}{Jump 1} & \multicolumn{2}{c|}{Jump 2} \\ \hline
+        Satellite & O3B FM5 & O3B FM4 & O3B FM4 & O3B FM9 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 12:00:00} & \multicolumn{2}{c|}{07/05/2019 12:01:40} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 12:01:40} & \multicolumn{2}{c|}{07/05/2019 12:03:20} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{100 seconds} & \multicolumn{2}{c|}{200 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Three-jumps MEO case}
+    \label{tab:path-meo-3}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|c|c|c|c|}
+        \hline
+        Three-jumps case & \textbf{Sender} & \textbf{Intermediate 1} & \textbf{Intermediate 1} & \textbf{Intermediate 2} & \textbf{Intermediate 2} & \textbf{Receiver} \\ \hline
+        Jump & \multicolumn{2}{c|}{Jump 1} & \multicolumn{2}{c|}{Jump 2} & \multicolumn{2}{c|}{Jump 3} \\ \hline
+        Satellite & O3B FM5 & O3B FM4 & O3B FM4 & O3B FM2 & O3B FM2 & O3B FM9 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 12:00:00} & \multicolumn{2}{c|}{07/05/2019 12:01:40} & \multicolumn{2}{c|}{07/05/2019 12:03:20} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 12:01:40} & \multicolumn{2}{c|}{07/05/2019 12:03:20} & \multicolumn{2}{c|}{07/05/2019 12:05:00} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{100 seconds} & \multicolumn{2}{c|}{200 seconds} & \multicolumn{2}{c|}{300 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+In the MEO analysis, the pathfinder algorithm takes full advantage of the permanent visibility between the selected satellites. That is why there is no waiting between jumps. However, one jump is enough to be the quickest in these cases, and the general solution also gives the one-jump path.  
+
+\subsection{Pathfinder in GEO}
+
+\begin{table}[H]
+    \centering
+    \caption{One-jump GEO case}
+    \label{tab:path-geo-1}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|}
+        \hline
+        One-jump case & \textbf{Sender} & \textbf{Receiver} \\ \hline
+        Satellite & ANIK G1 & ANIK F2 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 12:00:00} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 12:01:40} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{100 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Two-jumps GEO case}
+    \label{tab:path-geo-2}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|c|c|}
+        \hline
+        Two-jumps case & \textbf{Sender} & \textbf{Intermediate 1} & \textbf{Intermediate 1} & \textbf{Receiver} \\ \hline
+        Jump & \multicolumn{2}{c|}{Jump 1} & \multicolumn{2}{c|}{Jump 2} \\ \hline
+        Satellite & ANIK G1 & ANIK F1R & ANIK F1R & ANIK F2 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 12:00:00} & \multicolumn{2}{c|}{07/05/2019 12:01:40} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 12:01:40} & \multicolumn{2}{c|}{07/05/2019 12:03:20} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{100 seconds} & \multicolumn{2}{c|}{200 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Three-jumps GEO case}
+    \label{tab:path-geo-3}
+    \resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{%
+    \begin{tabular}{|>{\columncolor{rowhead}\bfseries}l|c|c|c|c|c|c|}
+        \hline
+        Three-jumps case & \textbf{Sender} & \textbf{Intermediate 1} & \textbf{Intermediate 1} & \textbf{Intermediate 2} & \textbf{Intermediate 2} & \textbf{Receiver} \\ \hline
+        Jump & \multicolumn{2}{c|}{Jump 1} & \multicolumn{2}{c|}{Jump 2} & \multicolumn{2}{c|}{Jump 3} \\ \hline
+        Satellite & ANIK G1 & ANIK F1R & ANIK F1R & ANIK F3 & ANIK F3 & ANIK F2 \\ \hline
+        Start timestamp & \multicolumn{2}{c|}{07/05/2019 12:00:00} & \multicolumn{2}{c|}{07/05/2019 12:01:40} & \multicolumn{2}{c|}{07/05/2019 12:03:20} \\ \hline
+        End timestamp & \multicolumn{2}{c|}{07/05/2019 12:01:40} & \multicolumn{2}{c|}{07/05/2019 12:03:20} & \multicolumn{2}{c|}{07/05/2019 12:05:00} \\ \hline
+        Total since simulation start & \multicolumn{2}{c|}{100 seconds} & \multicolumn{2}{c|}{200 seconds} & \multicolumn{2}{c|}{300 seconds} \\ \hline
+    \end{tabular}}
+\end{table}
+
+In the GEO analysis, the pathfinder algorithm takes full advantage of the permanent visibility. In the three-jump case, as it is forced to jump to two intermediate satellites, the data goes through all the satellites in the constellation (only 4 in this case). There is no waiting between jumps, so each jump only adds the transfer time and one jump is the quickest option. The general solution gives this same path.
+
+\section{Validation of the visibility windows}
+The paper that heavily inspired the suggested algorithm provides some data related to some pairs of satellites. \cite{Sharaf2012} The results will be compared using the same \gls{tle} data but without knowing the exact parameter set as extra distance to take into account atmosphere effects. It will be set, again, at 20,000 meters. This simulation goes from 2008-05-22 12:00:00 to 2008-05-23 12:00:00.
+
+The analysis of EGYPTSAT 1 and TRMM without SGP4 gives 21 visibility windows. They match the times published in the paper (figure \ref{fig:egyptsatvstrmm}), with differences of 10 to 30 seconds in most of the rise and set times and about one minute at most. The paper lists 23 windows because it divides two of them into two parts, separated by about 80 seconds. When SGP4 is activated there are 22 windows, because one more short pass appears, and the differences with the paper stay below 2 minutes. They come from the change in the orbital motion caused by the perturbations.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/egyptsat1_trmm_visibility_sgp4.pdf}
+  \caption{EGYPTSAT 1 - TRMM visibility analysis with SGP4}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/egyptsat1_trmm_visibility_no_sgp4.pdf}
+  \caption{EGYPTSAT 1 - TRMM visibility analysis without SGP4}
+\end{figure}
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.4]{images/ValidationPaper.png}
+  \caption{Visibility periods for EGYPTSAT 1 and TRMM}
+  \cite{Sharaf2012}
+  \label{fig:egyptsatvstrmm}
+\end{figure}
+
+\section{Validation of the predicted positions}
+\label{sec:position-validation}
+
+The visibility result depends on the predicted position of each satellite, so the prediction needs its own validation. This section predicts the position of a satellite from one \gls{tle} and compares it with a later TLE of the same satellite.
+
+\subsection{Method}
+
+The TLE data come from the public CelesTrak archive for 2004.\footnote{\url{https://celestrak.org/NORAD/archives/}} Six satellites cover orbits from low Earth orbit to geostationary orbit. For each satellite, about 120 starting TLEs are spread over the year. Each one is propagated to the epoch of later TLEs, close to 1, 2, 3, 5 and 7 days ahead. This gives 4,170 comparisons.
+
+The reference position is the later TLE evaluated at its own epoch. It is not an exact measurement, because a TLE is itself an orbit fitted to observations. The error reported here is therefore the difference between the prediction and the next published orbit. Satellites that maneuver between both epochs are not removed, so the largest errors include maneuvers.
+
+\subsection{Position error}
+
+Table \ref{tab:position-error} and figure \ref{fig:position-error} show the position error of the Interlink code. After one day, the median error is between 0.3~km and 3.3~km for the four satellites below 6,000~km of altitude. It is about 18~km for the GPS and geostationary satellites.
+
+\begin{table}[H]
+    \centering
+    \caption{Median position error by prediction time. The last two columns are for 7 days: the error not exceeded in 90\,\% of the cases, and the median error of the standard SGP4/SDP4 library.}
+    \label{tab:position-error}
+    \small
+    \begin{tabular}{lrrrrrrr}
+        \toprule
+        & \multicolumn{5}{c}{Median error [km]} & 90\,\% [km] & Library [km] \\
+        \cmidrule(lr){2-6}
+        Satellite & 1 day & 2 days & 3 days & 5 days & 7 days & 7 days & 7 days \\
+        \midrule
+        TRMM & 2.4 & 7.0 & 13.6 & 39.5 & 102 & 1,418 & 102 \\
+        ISS (Zarya) & 3.3 & 9.7 & 19.2 & 45.1 & 80.9 & 1,476 & 80.9 \\
+        Terra & 0.3 & 0.5 & 0.8 & 1.7 & 3.0 & 45.5 & 3.0 \\
+        LAGEOS 1 & 2.8 & 2.8 & 2.8 & 2.7 & 2.7 & 5.1 & 0.6 \\
+        GPS IIA-20 & 17.3 & 17.2 & 17.2 & 18.1 & 17.7 & 41.9 & 9.4 \\
+        GOES 12 & 18.1 & 19.7 & 23.5 & 40.2 & 60.1 & 88.5 & 10.4 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/position_error.pdf}
+    \caption{Median position error against the time since the TLE epoch.}
+    \label{fig:position-error}
+\end{figure}
+
+For TRMM and the ISS, the error grows quickly because atmospheric drag is strong at their altitude and hard to predict. Almost all of it is along the direction of motion: the satellite follows the predicted path, but earlier or later than expected.
+
+For TRMM, the ISS and Terra, the SGP4 function used in this project gives the same median error as the standard library. LAGEOS~1, GPS and GOES~12 have periods above 225 minutes, and the function does not include the deep-space model (SDP4) that these orbits require. This explains most of their error after one day. The standard library gives 0.2~km, 1.1~km and 1.0~km respectively.
+
+\subsection{Visibility window error}
+
+A second test predicts the visibility windows between TRMM and Terra during 12 days spread over 2004. The windows predicted from TLEs that are 1, 3 and 7 days old are compared with the windows obtained from the TLEs closest to each instant. Table \ref{tab:visibility-error} and figure \ref{fig:visibility-error} show the results.
+
+\begin{table}[H]
+    \centering
+    \caption{Predicted visibility between TRMM and Terra during 12 days of 2004. The rise and set errors are the median and the maximum of the 12 daily medians.}
+    \label{tab:visibility-error}
+    \begin{tabular}{lrrrrr}
+        \toprule
+        & \multicolumn{2}{c}{Windows} & Time with the & \multicolumn{2}{c}{Rise and set error [s]} \\
+        \cmidrule(lr){2-3}\cmidrule(lr){5-6}
+        TLE age & Reference & Predicted & same result [\%] & Median & Maximum \\
+        \midrule
+        1 day  & 159 & 159 & 99.9 & 0.6 & 31 \\
+        3 days & 159 & 160 & 99.8 & 3.2 & 30 \\
+        7 days & 159 & 161 & 98.8 & 4.1 & 141 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{images/visibility_error.pdf}
+    \caption{Error of the predicted rise and set times. Each point is the median of one day, and the red line is the median of the 12 days.}
+    \label{fig:visibility-error}
+\end{figure}
+
+The visibility windows are less sensitive than the positions. With a TLE that is one day old, the typical error of a rise or set time is below one second. With a TLE that is seven days old it is still a few seconds, but it can exceed two minutes when a satellite maneuvers or drag changes. For low orbits, TLEs should therefore be no more than about three days old.
+
+\chapter{Conclusions}
+This thesis described a method for the rapid determination of visibility windows between satellites in a constellation. It is clear that a key step in any space mission is the communication between ground and the space segment. Without this connection very few applications can be conceived. This project studied a more specific relationship inside space missions. The inter-satellite connection. Not all satellites, nor all the constellations make use of inter-satellite communications. However, for those which do, it is highly valuable to have the possibility to predict relative rises and sets between them in order to describe visibility periods. This knowledge leads to the actual use case: ability to plan data transfers.
+
+At the beginning it was difficult and slow, it took a long time to see a clear path, to see a promising way to find good results. Nonetheless, with the proper introduction to orbital mechanics and the specific context on how to approach the problem, things started to clarify. Special mention goes to the fantastic work done by M.A. Sharaf, M.E. Awad, I.A. Hassan, R. Ghoneim and W.N. Ahmed in the paper ``Visual contact for two satellites orbits under J2-gravity'' in 2012. \cite{Sharaf2012} Their advances in the field made possible the core algorithm created in this thesis and offered a validation framework.   
+
+Reviewing the work done, there was so much to be done regarding the problem stated. The limited amount of time made it necessary to prioritize some aspects.
+
+First of all, the geometry problem. Being able to solve the geometry in a generic way was something worth a big effort. In the end, that problem was known to have a feasible solution, giving an elegant result. Depending on the sign of the equation visibility happens or not. Even with the positions of each satellite - in the same reference system - known for a given time, the geometry itself only made it possible to compare satellites at a specific moment in time. At this point, it was clear that a tracking algorithm was a must to turn the solution into something truly useful.
+
+So then, it was time to study if all the parameters to deduce the positions required were actually available. That was a reality thanks to the \gls{tle}, describing satellites' motion in their orbits. This should definitely be a required input. This can be seen as a weak point for the Interlink code, without \gls{tle} data the code cannot run. Fortunately, it is the standard.
+
+The parameters required are given in the \gls{tle} for a specific epoch time. The basic algorithm finds the position for the desired time from a known point and known time provided by the information given by the \gls{tle}. Adding the required loops made the period analysis possible.
+
+After that, a valuable thing to implement was the orbit propagation module. Due to perturbation forces, orbits change over time. Obviously, this affects the position of the satellite, the geometry of the problem and, finally, the visibility result. An SGP4 function was adapted and implemented after some research. This meant a more accurate analysis. 
+
+Validation at this point was necessary. As mentioned before, it could be done by comparing with the results shown in the paper ``Visual contact for two satellites orbits under J2-gravity''. The results matched when SGP4 was deactivated, with differences of about one minute or less in the rise and set times. With the SGP4 module activated, the results were almost the same, with differences below two minutes. The predicted positions were also compared with later \gls{tle} data. For low orbits, the median position error after one day was between 0.3 km and 3.3 km, and the visibility windows predicted one day ahead had a typical error below one second in their rise and set times.
+
+The extra features implemented in \textit{Interlink} deserve to be mentioned. Following the Agile method set for the development of the code allowed multiple implementations. As there was not a specific schedule related to the code, it was possible to work in parallel and choose what was useful and possible to implement.
+
+Different \gls{tle} input methods, celestial system input choice, simulation time input, logging, meaningful plots and animations were some good extra features. However, the most powerful ones are the data analytics module and the pathfinding algorithm. 
+
+Data analytics provides a game-changing perspective for the results obtained by \textit{Interlink} code. With all the data extracted and structured in a CSV file, it is easy to get custom plots. In this case, the implementation in \textit{Power BI} enables an interactive scrutiny of the data. It is really helpful not only for analyzing results, but also comparing and validating much faster than using Matlab itself.   
+
+The pathfinder algorithm is probably the most interesting feature. Although it was not in the scope, the feature is key for data transfer optimization. Taking advantage of the results obtained, the code finds the quickest way to send data within a constellation, with any number of jumps. It has to be considered as a potential use case for real space missions. This is something invisible to the naked eye and can also lead to a better constellation design in constellations that make extensive use of inter-satellite communications.
+
+It is true that the \textit{Interlink} code is useful as it achieves the goal set at the start of this study. Not only the code but the whole ecosystem created is effective. The pathfinding algorithm and the data analytics implementation give huge value to the tool, turning the analysis into a user-friendly workflow.
+
+The validation shows that the results are reliable for \gls{leo} when recent \gls{tle} data is used. For \gls{meo} and \gls{geo} satellites, the position error after one day is about 18 km, because the SGP4 function does not include the deep space model (SDP4). This is small compared with the size of those orbits, but it should be improved for applications that need precise positions.
+
+Finally, it is worth mentioning that \textit{Interlink} code can provide solutions for already existing constellations but also when designing a new one. Both use cases can turn this tool into a business case.
+
+Despite the difficulties encountered, this was a project I personally enjoyed. It started with some delay at first, but with hard work and persistence the desired results eventually arrived. It is not only orbital mechanics and space mission topics that I learned, it is also a lot of coding. The experience gained during the development of the study will be useful for me and for others interested in this subject as well.
+
+\chapter{Environmental and security impact}
+Economic, social and environmental change is inherent to development. Whilst development aims to bring about positive change it can lead to conflicts. This project is an analytic study of the visibility between satellites in a constellation. For this reason, it is not impacting the environment directly. However, space industry obviously has a notable environmental impact throughout the construction of satellites and launch, above all. This must be taken into account when designing and operating space missions.
+
+It is worth mentioning that space debris is increasing day after day. \gls{leo} orbits are becoming crowded and this thesis provides a solution for an apparent problem affecting these kinds of orbits. This can lead to more constellations there. However, this project could also lead to better constellation designs, thus affecting the number of satellites necessary in some applications. Anyway, end-of-life disposal for each satellite sent to space is a topic that needs to be seriously faced. 
+
+It has to be mentioned that this thesis is an academic project and the direct application of \textit{Interlink} code to real cases is not recommended. This disclaimer refers to the further validation needed. In addition, the purpose of this project is to give value to society, not to serve malicious purposes.   
+
+\chapter{Future work}
+It is clear that the work done during this project can be improved with more work and new features such as:
+\begin{itemize}
+    \item Further validation with more satellites and more recent \gls{tle} data.
+    \item Including the SDP4 model for satellites with an orbital period greater than 225 minutes.
+    \item Better perturbations model such as SGP8 could be implemented for a better orbital decay prediction and a more accurate tracking.
+    \item Integrating a ground to satellite visibility prediction module in order to have an end to end solution.
+    \item Translating the code to an open-source programming language such as Python.   
+    \item Spreading the tool and creating a consolidated database with all the data gathered by all users.
+    \item Use of the gathered data to implement deep learning algorithms. This could be helpful to design better constellations in terms of visibility, giving as input the specific requirements.
+\end{itemize}
+
+\bibliography{library}
+
+\end{document}
